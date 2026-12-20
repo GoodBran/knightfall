@@ -8,13 +8,11 @@ dialog {
   width: min(450px, 100vw - 32px);
   max-width: none;
   max-height: calc(100dvh - 28px - var(--safe-top) - var(--safe-bottom));
-  border-radius: 16px;
+  border-radius: 29px;
   overscroll-behavior: contain;
   color: var(--fg);
   background: var(--surface);
-  box-shadow:
-    0 14px 48px #080c0980,
-    0 0 0 1px var(--line);
+  box-shadow: 0 25px 100px #02091322;
   scrollbar-width: thin;
   scrollbar-color: #58655d transparent;
 }
@@ -32,19 +30,35 @@ dialog::backdrop {
   align-items: center;
   justify-content: space-between;
   background: var(--surface);
-  padding: 14px 0;
-  margin-right: -9px;
+  padding: 12px 0;
+  gap: 8px;
 }
-.sheet-head .icon {
+.sheet-head h2:focus {
+  outline: none;
+}
+.sheet-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-right: -6px;
+  border-radius: 50%;
   color: var(--muted);
 }
-.sheet-head .lucide {
-  width: 21px;
-  height: 21px;
+.sheet-close .lucide {
+  width: 32px;
+  height: 32px;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--raised);
+  stroke-width: 2.6;
+}
+.sheet-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
 }
 .sheet h2 {
-  font-size: 1.43rem;
-  font-weight: 720;
+  font-size: 24px;
+  font-weight: 690;
   line-height: 1.18;
   letter-spacing: -0.038em;
 }
@@ -167,16 +181,15 @@ dialog::backdrop {
   stroke-width: 3;
 }
 .sheet .swatches {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px 14px;
+  gap: 16px;
 }
 .sheet .swatches button {
   flex-direction: column;
   padding: 0;
   border: 0;
   min-width: 0;
-  font-size: 0.81rem;
-  gap: 7px;
+  font-size: 0.875rem;
+  gap: 9px;
   font-weight: 600;
 }
 .swatches span,
@@ -193,7 +206,7 @@ dialog::backdrop {
   width: 100%;
   aspect-ratio: 2;
   background-size: 50% 100%;
-  border-radius: 8px;
+  border-radius: 12px;
   position: relative;
 }
 .swatches [aria-pressed='true'] span {
@@ -300,8 +313,12 @@ dialog::backdrop {
 .empty p {
   max-width: 32ch;
 }
-.empty .outline {
-  margin-top: 12px;
+.sheet > .outline {
+  width: 100%;
+  margin-top: 16px;
+}
+.sheet > .empty:not(.status) {
+  margin: 22px 0 24px;
 }
 .empty.status {
   display: grid;
@@ -478,7 +495,7 @@ h3 + .library-row {
 @media (max-width: 600px) and (orientation: portrait) {
   dialog:not(:has(.promotions)) {
     width: 100%;
-    border-radius: 21px 21px 0 0;
+    border-radius: 32px 32px 0 0;
     margin: auto 0 0;
     max-height: calc(100dvh - 12px - var(--safe-top));
   }
@@ -496,17 +513,15 @@ h3 + .library-row {
     width: 36px;
     border-radius: 3px;
     position: absolute;
-    left: calc(50% - 22px);
+    left: calc(50% - 18px);
     top: 10px;
-    background: #59645c;
+    background: var(--muted);
+    opacity: 0.38;
   }
 }
 @media (max-width: 374px) {
   .sheet {
     padding-inline: 15px;
-  }
-  .sheet .swatches button {
-    font-size: 0.74rem;
   }
   .difficulty button {
     padding-inline: 9px;

@@ -95,9 +95,11 @@ export function Modal({
           onLostPointerCapture={end}
           onPointerCancel={end}
         >
-          <h2 id={id}>{title}</h2>
-          <button className="icon" aria-label="Close" onClick={dismiss}>
-            <X />
+          <h2 id={id} tabIndex={-1} autoFocus>
+            {title}
+          </h2>
+          <button className="sheet-close" aria-label="Close" onClick={dismiss}>
+            <X aria-hidden />
           </button>
         </div>
         {children}

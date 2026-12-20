@@ -22,7 +22,7 @@ import {
 } from './game'
 import type { Mark } from './MoveMark'
 import { rememberedGrade, useEvaluation } from './engine'
-import { defaults, read, write, type Settings } from './storage'
+import { loadSettings, read, write, type Settings } from './storage'
 import { prepareSound, cancelSounds, sound, unlockSound } from './audio'
 import { useOffline } from './offline'
 import { cancelHaptics, pulse } from './haptics'
@@ -38,7 +38,7 @@ export function App({ deck }: { deck: Puzzle[] }) {
     return byId.has(saved?.round?.id) ? saved : initial
   })
   const [storageFailed, setStorageFailed] = useState(false)
-  const [settings, setSettings] = useState(() => ({ ...defaults, ...read('settings', {}) }))
+  const [settings, setSettings] = useState(loadSettings)
   const motion = useMotion(settings.motion)
   const app = useRef<HTMLDivElement>(null)
   const rewardSlot = useRef<HTMLDivElement>(null)

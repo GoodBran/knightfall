@@ -85,15 +85,15 @@ try {
   console.log('Phone sheet short drag resets, full drag dismisses')
   await tap('More')
   await tap('Settings')
-  await page.getByText('Twilight', { exact: true }).tap()
+  await tap('Carbon')
   await page.keyboard.press('Escape')
   await page.reload()
-  await page.locator('.board[data-theme=twilight]').waitFor()
-  await snap('twilight')
+  await page.locator('.board[data-theme=carbon]').waitFor()
+  await snap('carbon')
   await tap('More')
   await tap('Settings')
   const colors = new Set()
-  const palettes = ['Alpine', 'Carbon', 'Baltic', 'Cognac', 'Fig', 'Ocean', 'Twilight', 'Walnut', 'Forest']
+  const palettes = ['Alpine', 'Carbon']
   assert.equal(await page.locator('.swatches button').count(), palettes.length)
   for (const name of palettes) {
     await tap(name)
@@ -112,7 +112,8 @@ try {
   await tap('Choose puzzles')
   await page.getByLabel('Theme').selectOption('discoveredAttack')
   await tap('Start puzzles')
-  await page.getByText('Discovered attacks', { exact: true }).waitFor()
+  await page.getByText('Puzzle 2', { exact: true }).waitFor()
+  assert.doesNotMatch(await page.locator('.message').innerText(), /Discovered attacks/)
   // Test a late session without playing 10,000 puzzles. This is a throwaway profile.
   await page.evaluate(() => {
     const key = 'knightfall.v1.session'
@@ -140,7 +141,7 @@ try {
     )
     if (tooWide) errors.push('Overflow at ' + width + 'x' + height)
   }
-  console.log('Inspected long puzzle numbers and theme names')
+  console.log('Inspected long puzzle numbers and streaks without revealing the selected theme')
   await page.setViewportSize({ width: 393, height: 852 })
   await page.addStyleTag({ content: ':root{--safe-top:59px;--safe-bottom:34px}' })
   await snap('insets')

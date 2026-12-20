@@ -13,6 +13,7 @@ import {
   Bookmark,
   ChartColumnIncreasing,
   CircleCheck,
+  Clock3,
   Flame,
   Lightbulb,
   RotateCcw,
@@ -27,7 +28,6 @@ import {
   notation,
   parsePuzzle,
   pieces,
-  themes,
   type Progress,
   type Puzzle,
 } from './game'
@@ -102,6 +102,7 @@ function Timer({ id, paused }: { id: string; paused: boolean }) {
   }, [id, time])
   return (
     <time aria-label="Time spent">
+      <Clock3 aria-hidden />
       {String(Math.floor(time / 60)).padStart(2, '0')}:{String(time % 60).padStart(2, '0')}
     </time>
   )
@@ -181,7 +182,7 @@ export function Play({
   restart,
   resume,
 }: Props) {
-  const { round, filters, saved, streak } = state
+  const { round, saved, streak } = state
   const { played, done, review, number } = round
   const { side, last: setup } = useMemo(() => parsePuzzle(puzzle), [puzzle])
   const marked = saved.some((s) => s.id === puzzle[0])
@@ -211,8 +212,9 @@ export function Play({
     if (mistake) return 'Find a stronger move'
     if (busy) return 'Waiting for a reply…'
     if (played.length && !done) return 'Keep going'
-    return review ? 'Practice' : themes[filters.theme]
+    return review ? 'Practice' : null
   }
+  const info = detail()
   return (
     <>
       <section className="puzzle-title">
@@ -250,8 +252,8 @@ export function Play({
                   )}
                   <h2>{title}</h2>
                 </div>
-                <p className="stats">
-                  <span className="detail">{detail()}</span>
+                <p className="stats" hidden={!info && !streak}>
+                  {info && <span className="detail">{info}</span>}
                   {!mistake && !hintMove && (
                     <span className="streak" data-empty={streak === 0} aria-label={streak + ' in a row'}>
                       <span className="streak-icon" aria-hidden>

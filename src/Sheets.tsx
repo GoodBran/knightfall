@@ -33,7 +33,7 @@ import {
 import { Modal } from './Modal'
 import { MoveMark } from './MoveMark'
 import type { Grade } from './grading'
-import type { Settings } from './storage'
+import { boardStyles, type Settings } from './storage'
 import type { useOffline } from './offline'
 import { feedbackMode } from './haptics'
 
@@ -125,24 +125,22 @@ export function Preferences({
   return (
     <Modal title="Settings" close={close}>
       <fieldset className="swatches">
-        <legend>Board color</legend>
-        {['Alpine', 'Carbon', 'Baltic', 'Cognac', 'Fig', 'Ocean', 'Forest', 'Walnut', 'Twilight'].map(
-          (name) => (
-            <button
-              key={name}
-              data-theme={name.toLowerCase()}
-              aria-pressed={settings.theme === name.toLowerCase()}
-              onClick={() => change({ ...settings, theme: name.toLowerCase() })}
-            >
-              <span aria-hidden>
-                <img src="/pieces/bn.svg" alt="" />
-                <img src="/pieces/wp.svg" alt="" />
-                {settings.theme === name.toLowerCase() && <Check />}
-              </span>
-              {name}
-            </button>
-          ),
-        )}
+        <legend>Board style</legend>
+        {Object.entries(boardStyles).map(([theme, name]) => (
+          <button
+            key={theme}
+            data-theme={theme}
+            aria-pressed={settings.theme === theme}
+            onClick={() => change({ ...settings, theme })}
+          >
+            <span aria-hidden>
+              <img src="/pieces/bn.svg" alt="" />
+              <img src="/pieces/wp.svg" alt="" />
+              {settings.theme === theme && <Check />}
+            </span>
+            {name}
+          </button>
+        ))}
       </fieldset>
       {(Object.keys(toggleLabels) as (keyof typeof toggleLabels)[])
         .filter((key) => key !== 'haptics' || mode !== 'none')
@@ -241,7 +239,13 @@ const MiniBoard = memo(function MiniBoard({ puzzle }: { puzzle: Puzzle }) {
         if (!piece && !highlight) return null
         return (
           <g key={sq} transform={'translate(' + x + ' ' + y + ')'}>
-            {highlight && <rect width="10" height="10" fill="#dfdb7c" />}
+            {highlight && (
+              <rect
+                width="10"
+                height="10"
+                fill={(i + Math.floor(i / 8)) % 2 ? 'var(--last-dark)' : 'var(--last-light)'}
+              />
+            )}
             {piece && (
               <image href={'/pieces/' + piece.color + piece.type + '.svg'} width="10" height="10" />
             )}
@@ -293,9 +297,11 @@ export function Library({
             The flame counts first-try solves in a row. Hints, analysis or a wrong move make a solve
             assisted. Replays leave your streak unchanged.
           </p>
-          <h3>
-            <History size={18} /> Recent puzzles
-          </h3>
+          {items.length > 0 && (
+            <h3>
+              <History size={18} /> Recent puzzles
+            </h3>
+          )}
         </>
       )}
       {!items.length && (
@@ -305,11 +311,8 @@ export function Library({
           <p>
             {stats
               ? 'Finish a puzzle to see your results here.'
-              : 'Use the bookmark beside a puzzle to save it for another session.'}
+              : 'Tap the bookmark below the board to save a puzzle here.'}
           </p>
-          <button className="outline" onClick={close}>
-            Back to puzzle
-          </button>
         </div>
       )}
       {items.slice(0, limit).map((item) => {

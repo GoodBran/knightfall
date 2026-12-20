@@ -30,79 +30,6 @@
   --last-dark: #bd9564;
   --selection: #85bbdf;
 }
-[data-theme='baltic'] {
-  --light: #e2ecf0;
-  --dark: #4c6d88;
-  --ink: #27465f;
-  --last-light: #f3d6a0;
-  --last-dark: #deb07c;
-  --selection: #8bdbdc;
-}
-[data-appearance='dark'] [data-theme='baltic'] {
-  --light: #bdcedb;
-  --dark: #415e78;
-  --ink: #233d54;
-  --last-light: #e4c288;
-  --last-dark: #c79565;
-  --selection: #72c8cb;
-}
-[data-theme='cognac'] {
-  --light: #f3e7cf;
-  --dark: #946148;
-  --ink: #58341f;
-  --last-light: #f3cf7c;
-  --last-dark: #db9e4c;
-  --selection: #9fcce1;
-}
-[data-appearance='dark'] [data-theme='cognac'] {
-  --light: #d9c7ad;
-  --dark: #80533f;
-  --ink: #472e23;
-  --last-light: #ebc470;
-  --last-dark: #c99449;
-  --selection: #87b8ca;
-}
-[data-theme='fig'] {
-  --light: #eee7ed;
-  --dark: #806078;
-  --ink: #482e44;
-  --last-light: #f6d7af;
-  --last-dark: #e4a87b;
-  --selection: #b6c6ff;
-}
-[data-appearance='dark'] [data-theme='fig'] {
-  --light: #d5c7d1;
-  --dark: #705068;
-  --ink: #40243b;
-  --last-light: #e9c397;
-  --last-dark: #cb956b;
-  --selection: #a6b6ed;
-}
-[data-theme='twilight'] {
-  --light: #e6e4ef;
-  --dark: #8783a6;
-  --ink: #413e5a;
-}
-[data-theme='forest'] {
-  --light: #eeeeda;
-  --dark: #779783;
-  --ink: #375043;
-}
-[data-theme='walnut'] {
-  --light: #f1dbb8;
-  --dark: #b88764;
-  --ink: #61412c;
-}
-[data-theme='ocean'] {
-  --light: #e7edf3;
-  --dark: #8099b2;
-  --ink: #475a6e;
-}
-[data-appearance='dark'] [data-theme='ocean'] {
-  --dark: #677f9a;
-  --light: #cbd6e2;
-  --ink: #34475b;
-}
 .board {
   grid-area: board;
   place-self: center;
@@ -160,14 +87,14 @@
   color: #fff;
 }
 .board [data-square].last {
-  background: var(--last-light, #fae5a2);
+  background: var(--last-light);
   color: #493619;
 }
 .board [data-square].dark.last:where(:not(.selected, .hint)) {
-  background: var(--last-dark, #ebcf78);
+  background: var(--last-dark);
 }
 .board [data-square].selected {
-  background: var(--selection, #88c9ff);
+  background: var(--selection);
   color: #1a3143;
 }
 .board [data-square].hint {
@@ -192,7 +119,7 @@
   box-shadow:
     inset 0 0 0 0.73cqw #fff,
     inset 0 0 0 1.04cqw #1746768a;
-  background-color: var(--selection, color-mix(in srgb, #2089ff 42%, var(--light)));
+  background-color: var(--selection);
 }
 .board [data-square].over:is(.capture, .destination)::before {
   opacity: 0;

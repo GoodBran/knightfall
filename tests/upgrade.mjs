@@ -61,6 +61,12 @@ try {
   const first = await context.newPage()
   await first.goto(origin)
   await first.locator('header [data-ready=true]').waitFor()
+  await first.getByRole('button', { name: 'More', exact: true }).tap()
+  await first.getByRole('button', { name: 'Settings', exact: true }).tap()
+  await first.locator('.swatches button').first().waitFor()
+  const option = first.getByRole('button', { name: process.argv[4] ?? 'Ocean', exact: true })
+  if (await option.count()) await option.tap()
+  await first.getByRole('button', { name: 'Close', exact: true }).tap()
   await first.getByRole('button', { name: 'Save puzzle', exact: true }).tap()
   await first.locator('[data-square=g4]').tap()
   await first.locator('[data-square=f6]').tap()
@@ -87,7 +93,12 @@ try {
   assert.equal(versions.length, 1)
   assert.notEqual(versions[0], before)
   assert.equal(await next.evaluate(() => localStorage.getItem('knightfall.v1.session')), initial.session)
-  assert.equal(await next.locator('.board').getAttribute('data-theme'), initial.theme)
+  const expected = initial.theme === 'carbon' ? 'carbon' : 'alpine'
+  assert.equal(await next.locator('.board').getAttribute('data-theme'), expected)
+  assert.equal(
+    await next.evaluate(() => JSON.parse(localStorage['knightfall.v1.settings']).theme),
+    expected,
+  )
   assert.equal(await next.locator('.puzzle-title .rating').count(), 0)
   await next.getByRole('button', { name: 'Remove bookmark' }).waitFor()
   await next.locator('[data-square=f6][aria-label*="Black pawn"]').waitFor()
@@ -100,7 +111,10 @@ try {
     before,
     '→',
     versions[0],
-    'offline upgrade restored progress, bookmark, board color and engine',
+    'offline upgrade restored progress, bookmark and engine. Board style',
+    initial.theme,
+    '→',
+    expected,
   )
 } finally {
   await browser?.close()

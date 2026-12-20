@@ -60,9 +60,9 @@ try {
         nav: h.height - parseFloat(style('.bar').paddingTop),
         iconTop: box('.bar .lucide').top,
         label: parseFloat(style('.rank').fontSize),
-        detailFits:
-          document.querySelector('.stats .detail').scrollWidth <=
-          document.querySelector('.stats .detail').clientWidth + 1,
+        themeHidden: !document.querySelector('.stats .detail'),
+        streakPrefix: style('.streak', '::before').content,
+        timerGap: box('.message time').left - box('.stats .streak').right,
         files: files.map((n) => n.textContent).join(''),
         fileTop: files[0]?.getBoundingClientRect().top,
         boardEnd: box('.board').bottom,
@@ -120,7 +120,9 @@ try {
     assert.equal(report.files, 'hgfedcba')
     assert(report.fileTop >= report.boardEnd)
     assert(report.label >= 10)
-    assert(report.detailFits)
+    assert(report.themeHidden)
+    assert.equal(report.streakPrefix, 'none')
+    assert(report.timerGap >= 0 && report.timerGap <= 10)
     assert(report.logo > 70)
     assert(report.nav <= 56 && report.title <= 33 && report.top < 230)
     assert(report.toolbar <= 60 && report.minTap >= 44)
