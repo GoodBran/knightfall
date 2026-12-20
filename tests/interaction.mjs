@@ -92,10 +92,21 @@ try {
   await snap('twilight')
   await tap('More')
   await tap('Settings')
-  for (const name of ['Ocean', 'Walnut', 'Forest']) {
-    await page.getByText(name, { exact: true }).tap()
-    await page.locator('.board[data-theme=' + name.toLowerCase() + ']').waitFor()
+  const colors = new Set()
+  const palettes = ['Alpine', 'Carbon', 'Baltic', 'Cognac', 'Fig', 'Ocean', 'Twilight', 'Walnut', 'Forest']
+  assert.equal(await page.locator('.swatches button').count(), palettes.length)
+  for (const name of palettes) {
+    await tap(name)
+    assert.equal(await page.locator('.swatches button[aria-pressed=true]').textContent(), name)
+    const board = page.locator('.board[data-theme=' + name.toLowerCase() + ']')
+    const color = await board
+      .locator('.dark:not(.last)')
+      .first()
+      .evaluate((el) => getComputedStyle(el).backgroundColor)
+    assert.notEqual(color, 'rgba(0, 0, 0, 0)')
+    colors.add(color)
   }
+  assert.equal(colors.size, palettes.length)
   await tap('Close')
   console.log('All board colors switch, selection restored on offline reload')
   await tap('Choose puzzles')

@@ -1006,7 +1006,7 @@ dialog {
 .sheet fieldset button {
   border-radius: 15px;
 }
-.sheet fieldset button[aria-pressed='true'] {
+.sheet .difficulty button[aria-pressed='true'] {
   background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 .menu h3 {

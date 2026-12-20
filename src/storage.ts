@@ -6,7 +6,7 @@ export const defaults = {
   motion: true,
   dots: true,
   coords: true,
-  theme: 'ocean',
+  theme: 'alpine',
   auto: false,
   timer: true,
   showRating: false,

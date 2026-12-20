@@ -75,7 +75,7 @@ try {
     assert(cache.includes(piece), piece + ' is missing')
   assert(cache.some((path) => path.endsWith('.wasm')))
   console.log('Ready, cached', cache.length, 'entries')
-  await page.locator('.board[data-theme=ocean]').waitFor()
+  await page.locator('.board[data-theme=alpine]').waitFor()
   await btn('More')
   await exact('Offline ready').waitFor()
   await btn('Dark')

@@ -126,20 +126,23 @@ export function Preferences({
     <Modal title="Settings" close={close}>
       <fieldset className="swatches">
         <legend>Board color</legend>
-        {['Forest', 'Walnut', 'Ocean', 'Twilight'].map((name) => (
-          <button
-            key={name}
-            data-theme={name.toLowerCase()}
-            aria-pressed={settings.theme === name.toLowerCase()}
-            onClick={() => change({ ...settings, theme: name.toLowerCase() })}
-          >
-            <span>
-              <img src="/pieces/wn.svg" alt="" />
-              <img src="/pieces/bp.svg" alt="" />
-            </span>
-            {name}
-          </button>
-        ))}
+        {['Alpine', 'Carbon', 'Baltic', 'Cognac', 'Fig', 'Ocean', 'Forest', 'Walnut', 'Twilight'].map(
+          (name) => (
+            <button
+              key={name}
+              data-theme={name.toLowerCase()}
+              aria-pressed={settings.theme === name.toLowerCase()}
+              onClick={() => change({ ...settings, theme: name.toLowerCase() })}
+            >
+              <span aria-hidden>
+                <img src="/pieces/bn.svg" alt="" />
+                <img src="/pieces/wp.svg" alt="" />
+                {settings.theme === name.toLowerCase() && <Check />}
+              </span>
+              {name}
+            </button>
+          ),
+        )}
       </fieldset>
       {(Object.keys(toggleLabels) as (keyof typeof toggleLabels)[])
         .filter((key) => key !== 'haptics' || mode !== 'none')
