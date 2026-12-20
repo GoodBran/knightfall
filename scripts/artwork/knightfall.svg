@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="currentColor" fill-rule="evenodd">
+  <title>Knightfall</title>
+  <defs>
+    <linearGradient id="tile" x2="0" y2="1"><stop stop-color="#2bafff"/><stop offset="1" stop-color="#0658e5"/></linearGradient>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x2="0" y1="3" y2="93"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+  </defs>
+  <path fill="url(#tile)" d="M0 0h120v120H0z"/>
+  <g fill="url(#ink)" transform="translate(60 60) scale(1) translate(-48 -48)">
+  <path fill-rule="evenodd" d="
+    M40 10.5V6.3C40 3.2 42.3 2.7 45 4.2Q51 7.5 55 10.8C74 13.2 85.9 28.4 85.9 46.5C85.9 61 76.1 68.3 77 76H18C16 65.7 22 58.6 31 51.4C37.6 46.2 41.8 42.1 40.3 38.2C39.1 35.3 29.5 39.3 27 43.4C24.3 48.1 18.2 50 13.5 47C8.9 44.1 8.3 38.9 11.8 34.5C15.6 29.9 20.1 25 21.8 21.5Q24 16.9 30 13.8L29.1 8.4Q28.5 4.9 32.3 6.7Z
+    M25 30.8C26.5 23.4 30.2 21.3 38 21.3C34.1 28.6 31.6 28.9 25 30.8Z
+    M50.5 17.2C79.5 25.6 79 55.4 60.5 70C70.2 54.4 72.6 31.1 50.5 17.2Z"/>
+  <path d="M20 81H75C81 81 83.6 84.3 84.5 89Q85.3 93 81 93H14.5Q10 93 11 89C12 84.3 14.3 81 20 81Z"/>
+</g>
+</svg>

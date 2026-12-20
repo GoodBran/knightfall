@@ -1,0 +1,6 @@
+dist
+node_modules
+public
+.cloudflare
+test-results
+package-lock.json

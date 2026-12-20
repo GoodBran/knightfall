@@ -1,0 +1,2 @@
+# Keep the imported piece artwork byte-identical across checkouts for the offline cache.
+public/pieces/*.svg -text whitespace=cr-at-eol

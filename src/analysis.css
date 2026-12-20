@@ -1,0 +1,842 @@
+.analysis-panel {
+  grid-row: 1/-1;
+  grid-column: 2;
+  display: grid;
+  grid-template-rows: clamp(142px, 24%, 235px) minmax(0, 1fr);
+  padding: 0 var(--pad) var(--pad);
+  min-width: 0;
+}
+.analysis-banner {
+  container: eval / size;
+}
+.analysis-body {
+  container: review / size;
+}
+.analysis-banner > div,
+.analysis-body > div {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 10px;
+}
+.analysis-body > div {
+  justify-content: space-between;
+}
+.analysis-top,
+.analysis-top > div,
+.engine-name,
+.grade-line,
+.engine-line,
+.compare,
+.steps,
+.grade-line small {
+  display: flex;
+  align-items: center;
+}
+.analysis-top {
+  justify-content: space-between;
+  margin-right: -9px;
+}
+.analysis-top .text-btn {
+  min-height: 44px;
+  color: var(--accent);
+  font-size: 0.93rem;
+}
+.analysis-panel h1 {
+  font-size: 2rem;
+}
+.engine-name {
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 640;
+}
+.engine-name b {
+  font-weight: 620;
+}
+.engine-name svg {
+  color: var(--accent);
+}
+.engine-name span,
+.grade-line small {
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 550;
+  font-size: 0.84rem;
+}
+.engine-name strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.35rem;
+  text-align: right;
+  min-width: 55px;
+}
+.eval-bar {
+  height: 13px;
+  border-radius: 3px;
+  background: #080b09;
+  overflow: hidden;
+  outline: 1px solid #ffffff1a;
+  margin-top: 9px;
+  position: relative;
+}
+.eval-bar:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  width: 2px;
+  background: #859289cc;
+}
+.eval-bar div {
+  transform-origin: left;
+  transform: scaleX(0.5);
+  height: 100%;
+  background: #f6f5ed;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion='true'] .eval-bar div {
+    transition: transform 0.28s cubic-bezier(0.2, 0.67, 0.25, 1);
+  }
+}
+.verdict:not([data-grade]) {
+  --tone: var(--muted);
+  --mark: #526657;
+  border-color: transparent;
+}
+.verdict {
+  padding: 19px 18px;
+  border: 1px solid color-mix(in srgb, var(--tone) 22%, transparent);
+  background: color-mix(in srgb, var(--mark) 9%, var(--surface));
+  border-radius: 9px;
+}
+.grade-line {
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.grade-line strong,
+.grade-line .grade {
+  font-size: 1.26rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+.grade-line .grade {
+  color: var(--tone);
+}
+.grade-line small {
+  font-variant-numeric: tabular-nums;
+  color: #d7dfda;
+  gap: 4px;
+}
+.grade-line small .lucide {
+  width: 15px;
+}
+.grade-line .move-mark,
+.grade-line img,
+.grade-line .spin {
+  width: 44px;
+  height: 44px;
+}
+.grade-line img {
+  border-radius: 50%;
+  background: #ffffff10;
+}
+.verdict p {
+  font-size: 0.97rem;
+  margin-top: 10px;
+  color: #e1e6e3;
+  line-height: 1.38;
+}
+.compare {
+  margin-top: 15px;
+  gap: 8px;
+}
+.compare button {
+  color: var(--fg);
+  border-radius: 9px;
+  min-height: 44px;
+  padding-inline: 12px;
+  line-height: 1.12;
+  font-size: 0.91rem;
+  letter-spacing: -0.012em;
+  background: #ffffff10;
+  flex: auto;
+}
+.compare button:first-child {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.compare .lucide {
+  width: 18px;
+}
+.engine-line {
+  font-size: 0.92rem;
+  gap: 14px;
+  white-space: nowrap;
+  padding: 10px 0;
+  border-block: 1px solid var(--line);
+  min-height: 50px;
+}
+.engine-line span {
+  color: var(--muted);
+}
+.engine-line button {
+  min-width: 0;
+  flex: 1;
+  min-height: 44px;
+  justify-content: space-between;
+  gap: 9px;
+}
+.engine-line strong {
+  font-weight: 650;
+  overflow: hidden;
+  white-space: pre;
+  text-overflow: ellipsis;
+}
+.engine-line svg.lucide {
+  width: 16px;
+  color: var(--accent);
+}
+.history {
+  display: flex;
+  overflow: auto;
+  scrollbar-width: thin;
+  position: relative;
+  gap: 4px;
+}
+.history button {
+  white-space: nowrap;
+  flex: none;
+  gap: 5px;
+  padding: 7px 9px;
+  min-height: 44px;
+  font-size: 0.92rem;
+  border-radius: 9px;
+  color: #c7cfca;
+  font-variant-numeric: tabular-nums;
+}
+.history button.current {
+  background: color-mix(in srgb, var(--tone, var(--accent)) 17%, transparent);
+  color: var(--tone, var(--accent));
+}
+.history .move-mark {
+  width: 19px;
+}
+.history button:focus-visible {
+  outline-offset: -3px;
+}
+.steps {
+  margin-top: 14px;
+  gap: 8px;
+}
+.analysis-panel .steps button {
+  min-height: 48px;
+}
+@media (hover: hover) {
+  .compare button:hover {
+    filter: brightness(1.1);
+  }
+  .history button:hover {
+    background: #ffffff14;
+  }
+  .engine-line button:hover {
+    color: var(--accent);
+  }
+}
+@container screen (orientation:landscape) and (height < 700px) {
+  .app .analysis-panel {
+    grid-template-rows: 105px minmax(0, 1fr);
+    padding-inline: 16px;
+    padding-bottom: 14px;
+  }
+}
+@container screen (orientation:landscape) and (height < 520px) {
+  .app .analysis-panel {
+    grid-template-rows: 62px minmax(0, 1fr);
+    padding-inline: 12px;
+    padding-bottom: 9px;
+  }
+}
+@container screen (orientation:portrait) {
+  .app .analysis-panel {
+    display: contents;
+  }
+  .app:has(.analyzing) header {
+    display: none;
+  }
+  .app .analysis-banner > div {
+    gap: 0;
+    padding-bottom: 0;
+  }
+  .app .analysis-banner h1,
+  .app .analysis-body .history {
+    display: none;
+  }
+  .analysis-body {
+    grid-column: 1;
+    grid-row: turn;
+    margin-inline: var(--inset);
+  }
+}
+@container eval (height < 179px) {
+  .analysis-banner h1 {
+    display: none;
+  }
+  .analysis-banner > div {
+    gap: 0;
+    padding-bottom: 8px;
+  }
+  .engine-name {
+    font-size: 0.9rem;
+  }
+  .engine-name strong {
+    font-size: 1.17rem;
+  }
+  .eval-bar {
+    height: 11px;
+    margin-top: 6px;
+  }
+}
+@container eval (height < 90px) {
+  .analysis-banner > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr 8px;
+    gap: 0;
+    padding-bottom: 3px;
+  }
+  .analysis-top {
+    grid-row: 1;
+    grid-column: 1;
+    align-self: center;
+    z-index: 1;
+  }
+  .analysis-top .text-btn {
+    margin-left: -8px;
+    min-width: 44px;
+  }
+  .analysis-top .text-btn span {
+    display: none;
+  }
+  .analysis-banner .eval {
+    display: contents;
+  }
+  .engine-name {
+    grid-area: 1/1;
+    margin: 0 87px 0 40px;
+    justify-content: space-between;
+  }
+  .engine-name span,
+  .engine-name svg {
+    display: none;
+  }
+  .engine-name strong {
+    min-width: 0;
+  }
+  .eval-bar {
+    grid-area: 2/1;
+    margin: 0;
+    height: 8px;
+  }
+}
+@container eval (width < 305px) {
+  .engine-name span,
+  .engine-name svg {
+    display: none;
+  }
+  .engine-name strong {
+    margin-left: auto;
+  }
+  .analysis-top .text-btn {
+    font-size: 0.84rem;
+    gap: 6px;
+  }
+}
+@container eval (width < 282px) and (height < 90px) {
+  .engine-name b {
+    display: none;
+  }
+  .engine-name strong {
+    margin: auto;
+  }
+}
+@container review (height < 500px) or (width < 340px) {
+  .analysis-body > div {
+    gap: 6px;
+  }
+  .verdict {
+    padding: 13px;
+  }
+  .grade-line {
+    gap: 8px;
+  }
+  .grade-line .move-mark,
+  .grade-line img,
+  .grade-line .spin {
+    width: 37px;
+    height: 37px;
+  }
+  .grade-line strong,
+  .grade-line .grade {
+    font-size: 1.15rem;
+  }
+  .grade-line small {
+    font-size: 0.79rem;
+  }
+  .verdict p {
+    margin-top: 6px;
+    font-size: 0.9rem;
+  }
+  .compare {
+    margin-top: 10px;
+  }
+  .compare button {
+    min-height: 44px;
+    font-size: 0.85rem;
+    gap: 6px;
+  }
+  .engine-line {
+    padding: 0;
+    min-height: 44px;
+    font-size: 0.85rem;
+  }
+  .steps {
+    margin-top: 8px;
+  }
+  .analysis-body .steps button,
+  .analysis-body .pair button {
+    min-height: 44px;
+  }
+}
+@container review (width < 315px) {
+  .grade-line {
+    gap: 6px;
+  }
+  .grade-line .move-mark,
+  .grade-line img,
+  .grade-line .spin {
+    width: 32px;
+    height: 32px;
+  }
+  .grade-line strong,
+  .grade-line .grade {
+    font-size: 1rem;
+  }
+  .grade-line small {
+    font-size: 0.72rem;
+    gap: 1px;
+  }
+  .compare button {
+    padding-inline: 5px;
+    font-size: 0.81rem;
+  }
+  .engine-line {
+    gap: 7px;
+  }
+  .analysis-panel .outline {
+    font-size: 0.85rem;
+    gap: 6px;
+  }
+}
+@container review (height < 390px) {
+  .analysis-body > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(0, 1fr) 44px;
+    gap: 6px 8px;
+    align-content: space-between;
+  }
+  .verdict,
+  .engine-line,
+  .history {
+    grid-column: 1/-1;
+  }
+  .verdict {
+    padding: 11px 13px;
+  }
+  .verdict p {
+    margin-top: 5px;
+  }
+  .compare {
+    margin-top: 8px;
+  }
+  .engine-line {
+    grid-row: 2;
+    border: 0;
+  }
+  .history-holder {
+    display: contents;
+  }
+  .history {
+    grid-row: 3;
+    align-items: center;
+  }
+  .steps {
+    grid-row: 4;
+    margin: 0;
+  }
+  .analysis-body .pair {
+    display: flex;
+    grid-area: 4/2;
+    gap: 8px;
+  }
+  .analysis-body .pair button {
+    width: 44px;
+    flex: none;
+  }
+  .analysis-body .pair button span {
+    display: none;
+  }
+}
+@container review (height < 308px) {
+  .verdict {
+    padding: 9px 12px;
+  }
+  .verdict p {
+    font-size: 0.84rem;
+  }
+  .compare {
+    margin-top: 4px;
+  }
+  .compare button {
+    min-height: 40px;
+  }
+  .analysis-body > div {
+    row-gap: 4px;
+  }
+  .history button {
+    min-height: 36px;
+  }
+}
+@container review (height < 280px) {
+  .analysis-body > div {
+    grid-template-rows: minmax(0, 1fr) 44px 44px;
+  }
+  .history {
+    display: none;
+  }
+  .steps,
+  .analysis-body .pair {
+    grid-row: 3;
+  }
+  .verdict {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+  }
+  .compare {
+    margin-top: 7px;
+  }
+  .grade-line .move-mark,
+  .grade-line img,
+  .grade-line .spin {
+    width: 31px;
+    height: 31px;
+  }
+  .analysis-body .pair,
+  .steps {
+    gap: 5px;
+  }
+}
+@container review (height < 219px) {
+  .analysis-body > div {
+    grid-template-rows: minmax(0, 1fr) 44px;
+  }
+  .engine-line {
+    display: none;
+  }
+  .steps,
+  .analysis-body .pair {
+    grid-row: 2;
+  }
+}
+@container review (height < 184px) {
+  .verdict {
+    padding: 0 7px;
+    background: none;
+    border: 0;
+  }
+  .verdict p {
+    font-size: 0.79rem;
+    margin-top: 3px;
+  }
+  .compare {
+    margin: 4px 0 0;
+  }
+  .compare button {
+    min-height: 37px;
+  }
+}
+@container review (height < 153px) {
+  .verdict:has(.compare) p {
+    display: none;
+  }
+  .grade-line strong,
+  .grade-line .grade {
+    font-size: 1rem;
+  }
+  .grade-line small {
+    font-size: 0.72rem;
+  }
+}
+@container review (height < 133px) {
+  .verdict {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .verdict p,
+  .grade-line small,
+  .compare button:last-child {
+    display: none;
+  }
+  .compare {
+    margin: 0;
+  }
+}
+@container review (width < 280px) {
+  .grade-line small {
+    display: none;
+  }
+  .steps {
+    gap: 4px;
+  }
+  .analysis-body .pair {
+    gap: 4px;
+  }
+  .analysis-body .pair button {
+    width: 39px;
+  }
+  .analysis-body > div {
+    column-gap: 4px;
+  }
+}
+
+.analysis-banner .history {
+  display: none;
+}
+@container screen (orientation:portrait) {
+  @container eval (height >= 138px) {
+    .analysis-banner .history {
+      display: flex;
+    }
+    .analysis-banner .history button {
+      padding-block: 5px;
+      min-height: 37px;
+    }
+    .analysis-banner .engine-name {
+      font-size: 0.92rem;
+    }
+    .analysis-banner .engine-name strong {
+      font-size: 1.18rem;
+    }
+  }
+  @container review (height >= 280px) and (height < 390px) {
+    .analysis-body > div {
+      grid-template-rows: minmax(0, 1fr) 44px 0 44px;
+    }
+  }
+}
+@container review (height < 390px) and (width >= 346px) {
+  .analysis-body .pair button:last-child {
+    width: 99px;
+    font-size: 0.85rem;
+    gap: 5px;
+  }
+  .analysis-body .pair button:last-child span {
+    display: inline;
+  }
+}
+@container review (height < 150px) and (width > 530px) {
+  .verdict {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .compare {
+    margin: 0;
+    gap: 6px;
+  }
+  .verdict .grade-line small,
+  .verdict p {
+    display: none;
+  }
+  .compare button:last-child {
+    display: flex;
+  }
+}
+
+@container review (height < 226px) and (width < 320px) {
+  .grade-line small {
+    display: none;
+  }
+}
+.grade-title {
+  gap: inherit;
+  position: relative;
+}
+.grade-title::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+.grade-title .lucide {
+  width: 15px;
+  height: 15px;
+  color: var(--tone);
+  opacity: 0.78;
+}
+@container review (width < 350px) {
+  .grade-title .lucide {
+    display: none;
+  }
+}
+@media (hover: hover) {
+  .grade-title:hover .grade {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@container review (width < 240px) and (height >= 210px) and (height < 390px) {
+  .analysis-body > div {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 44px 44px 44px;
+  }
+  .history {
+    display: none;
+  }
+  .steps {
+    grid-area: 3/1;
+  }
+  .analysis-body .pair {
+    grid-area: 4/1;
+  }
+  .analysis-body .pair button {
+    flex: 1;
+  }
+  .analysis-body .pair button span {
+    display: inline;
+  }
+  .analysis-body .pair button .lucide {
+    width: 16px;
+  }
+  .compare button svg {
+    display: none;
+  }
+}
+@container review (width < 240px) and (height >= 210px) and (height < 300px) {
+  .analysis-body > div {
+    grid-template-rows: minmax(0, 1fr) 0 44px 44px;
+  }
+  .engine-line {
+    display: none;
+  }
+  .verdict {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .verdict:has(.compare) p {
+    display: none;
+  }
+}
+
+.grade-line img[src$='bp.svg'] {
+  background: #c0c9c1;
+}
+.analysis-top button {
+  border-radius: 7px;
+}
+.analysis-top .text-btn {
+  padding-inline: 7px;
+  margin-left: -7px;
+}
+.compare button:active,
+.engine-line button:active {
+  opacity: 0.76;
+}
+@media (hover: hover) {
+  .analysis-top .text-btn:hover {
+    background: #ffffff0c;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion='true'] .verdict {
+    transition:
+      background-color 0.2s,
+      border-color 0.2s;
+  }
+  [data-motion='true'] .grade-title .move-mark {
+    animation: grade-arrive 0.24s ease-out;
+  }
+  [data-motion='true'] .history button {
+    transition:
+      color 0.15s,
+      background-color 0.15s;
+  }
+  @keyframes grade-arrive {
+    from {
+      transform: scale(0.75);
+      opacity: 0.25;
+    }
+  }
+}
+
+.history.origin {
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+}
+.origin strong {
+  font-size: 1.09rem;
+  letter-spacing: -0.025em;
+}
+.origin span {
+  color: var(--muted);
+  font-size: 0.89rem;
+}
+@container review (height >= 190px) and (height < 219px) and (width >= 320px) {
+  .analysis-body > div {
+    grid-template-rows: minmax(0, 1fr) 36px 44px;
+  }
+  .engine-line {
+    display: flex;
+    min-height: 36px;
+  }
+  .engine-line button {
+    min-height: 36px;
+  }
+  .steps,
+  .analysis-body .pair {
+    grid-row: 3;
+  }
+  .verdict:has(.compare) {
+    background: none;
+    border: none;
+    padding: 0 6px;
+  }
+  .verdict:has(.compare) p {
+    margin-top: 2px;
+    font-size: 0.79rem;
+    line-height: 1.26;
+  }
+  .grade-line .move-mark {
+    width: 28px;
+    height: 28px;
+  }
+  .grade-line small {
+    font-size: 0.74rem;
+  }
+  .compare {
+    margin-top: 4px;
+  }
+  .compare button {
+    min-height: 38px;
+  }
+}

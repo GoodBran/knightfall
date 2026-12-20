@@ -1,0 +1,16 @@
+{
+  "name": "Knightfall Chess Puzzles",
+  "short_name": "Knightfall",
+  "description": "A pocket chess puzzle collection with offline Stockfish analysis.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f9fafc",
+  "theme_color": "#f9fafc",
+  "icons": [
+    {"src":"/icon-192.png?v=3","type":"image/png","sizes":"192x192"},
+    {"src":"/icon-512.png?v=3","type":"image/png","sizes":"512x512"},
+    {"src":"/icon-maskable.png?v=3","type":"image/png","sizes":"512x512","purpose":"maskable"}
+  ]
+}

@@ -1,0 +1,374 @@
+[data-theme='twilight'] {
+  --light: #e6e4ef;
+  --dark: #8783a6;
+  --ink: #555277;
+}
+[data-theme='forest'] {
+  --light: #eeeeda;
+  --dark: #779783;
+  --ink: #496958;
+}
+[data-theme='walnut'] {
+  --light: #f1dbb8;
+  --dark: #b88764;
+  --ink: #80553a;
+}
+[data-theme='ocean'] {
+  --light: #e7edf3;
+  --dark: #8099b2;
+  --ink: #5e7691;
+}
+[data-appearance='dark'] [data-theme='ocean'] {
+  --dark: #677f9a;
+  --light: #cbd6e2;
+  --ink: #455d78;
+}
+.board {
+  grid-area: board;
+  place-self: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 6px;
+  box-shadow:
+    0 3px 15px #03030f1a,
+    0 0 0 1px #ffffff15;
+  display: grid;
+  grid-template-rows: repeat(8, 1fr);
+  grid-template-columns: repeat(8, 1fr);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+/* The visible square is the selection control's label on touch WebKit.
+   Keep one button per square in the accessibility tree and keyboard order. */
+.board .square-selection {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.board [data-square] {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  min-width: 0;
+  min-height: 0;
+  appearance: none;
+  cursor: default;
+  touch-action: none;
+  color: var(--ink);
+  font-weight: 650;
+  -webkit-tap-highlight-color: transparent;
+  transition: none;
+  display: block;
+  border-radius: 0;
+  background-color: var(--light);
+}
+.board [data-square].dark {
+  background-color: var(--dark);
+  color: #fff;
+}
+.board [data-square].last {
+  background: #fae5a2;
+  color: #614812;
+}
+.board [data-square].dark.last:where(:not(.selected, .hint)) {
+  background: #ebcf78;
+}
+.board [data-square].selected {
+  background: #88c9ff;
+  color: #113958;
+}
+.board [data-square].hint {
+  box-shadow: inset 0 0 0 5px #ffc149;
+  background: #f9d673;
+  color: #614812;
+}
+.board [data-square].check::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, #ff615b 10%, #ef695bd4 49%, transparent 75%);
+}
+.board [data-square].movable {
+  cursor: grab;
+}
+.board [data-square].over {
+  box-shadow: inset 0 0 0 0.6cqw #182c475c;
+}
+.board [data-square].over:is(.capture, .destination) {
+  box-shadow:
+    inset 0 0 0 0.73cqw #fff,
+    inset 0 0 0 1.04cqw #1746768a;
+  background-color: color-mix(in srgb, #2089ff 42%, var(--light));
+}
+.board [data-square].over:is(.capture, .destination)::before {
+  opacity: 0;
+}
+.board [data-square]:focus-visible {
+  outline: 4px solid #a76e13;
+  outline-offset: -4px;
+}
+.board [data-square]:is(.destination, .capture) {
+  cursor: pointer;
+}
+.board [data-square]:is(.destination, .capture)::before {
+  position: absolute;
+  content: '';
+  inset: 35%;
+  background: #17233849;
+  border-radius: 50%;
+}
+.board [data-square].capture::before {
+  inset: 0;
+  background: transparent;
+  border: 0.95cqw solid #0f365058;
+}
+.board img {
+  display: block;
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0.32cqw 0.15cqw #141b1930);
+  -webkit-user-drag: none;
+}
+.board img.dragging {
+  z-index: 9;
+  filter: drop-shadow(0 6px 5px #15122a45);
+  will-change: transform;
+}
+.board:has(img.dragging) [data-square] {
+  cursor: grabbing;
+}
+.board small {
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+  font-weight: 680;
+  font-size: clamp(10px, 2.7cqw, 17px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  top: 2%;
+}
+.board [data-square].light:not(.hint, .last, .selected) small {
+  color: color-mix(in srgb, var(--ink) 76%, black);
+}
+.board .rank {
+  left: 4%;
+}
+.board .file {
+  right: 4%;
+}
+.board [data-grade] .file {
+  right: auto;
+  left: 4%;
+}
+.board [data-grade] .rank + .file {
+  left: 23%;
+}
+.files {
+  display: none;
+}
+.board .arrow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0.85;
+  color: #158757;
+  filter: drop-shadow(0 1px 1.5px #15122a55);
+}
+/* Text and ground colors stay separate so each grade reads on either board color. */
+[data-grade='Brilliant'] {
+  --mark: #008c8b;
+  --tone: #52ead8;
+}
+[data-grade='Great'] {
+  --mark: #2476d8;
+  --tone: #8fbfff;
+}
+[data-grade='Best'] {
+  --mark: #569627;
+  --tone: #a5e276;
+}
+[data-grade='Excellent'] {
+  --mark: #249054;
+  --tone: #7ce6a2;
+}
+[data-grade='Good'] {
+  --mark: #4b8174;
+  --tone: #94d9c7;
+}
+[data-grade='Inaccuracy'] {
+  --mark: #bd7900;
+  --tone: #ffce61;
+}
+[data-grade='Mistake'] {
+  --mark: #da5d11;
+  --tone: #ffac6f;
+}
+[data-grade='Miss'] {
+  --mark: #c33c70;
+  --tone: #ff9fc4;
+}
+[data-grade='Blunder'],
+[data-grade='Retry'] {
+  --mark: #da393e;
+  --tone: #ff8189;
+}
+.move-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--mark);
+  box-shadow: inset 0 0 0 0.6px #ffffff21;
+}
+.move-mark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.board .badge {
+  position: absolute;
+  width: clamp(21px, 5.7cqw, 60px);
+  top: -13%;
+  right: -13%;
+  z-index: 5;
+  pointer-events: none;
+  outline: clamp(1.5px, 0.23cqw, 3px) solid #fff;
+  box-shadow: 0 0.3cqw 0.6cqw #10162b45;
+}
+.board .badge.top {
+  top: 2.5%;
+}
+.board .badge.right {
+  right: 2.5%;
+}
+.board [data-square].last:not(.selected) .grade-tint {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--mark) 54%, var(--light));
+  pointer-events: none;
+}
+.board [data-square].dark.last:not(.selected) .grade-tint {
+  background: color-mix(in srgb, var(--mark) 68%, var(--dark));
+}
+
+/* Share the squares' stacking order so a capture is under the moving piece. */
+.board .motion-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.board .motion-layer > * {
+  position: absolute;
+  inset: auto;
+  width: 12.5%;
+  height: 12.5%;
+  pointer-events: none;
+}
+.board .motion-layer .captured {
+  z-index: 1;
+}
+.board .check-wave {
+  z-index: 1;
+  border-radius: 50%;
+  border: 0.48cqw solid #f54d3d;
+  box-shadow: 0 0 1.2cqw #ed483d62;
+  opacity: 0;
+}
+.board .finish {
+  z-index: 6;
+}
+.board .finish i {
+  position: absolute;
+  top: 45%;
+  left: 47.5%;
+  width: 5%;
+  height: 10%;
+  border-radius: 10px;
+  background: white;
+  opacity: 0;
+}
+.board .finish i:nth-child(even) {
+  background: #92ffca;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion='true'] .board .selected img:not(.dragging) {
+    animation: pick-up 0.18s ease-out;
+  }
+  @keyframes pick-up {
+    45% {
+      transform: translateY(-3%) scale(1.055);
+    }
+  }
+  [data-motion='true'] .board [data-square]:is(.destination, .capture)::before {
+    animation: target-in 0.125s cubic-bezier(0.16, 0.77, 0.26, 1);
+  }
+  [data-motion='true'] .board [data-square].hint:not(.selected) img:not(.dragging) {
+    animation: identify 0.42s ease-in-out;
+  }
+  [data-motion='true'] .board .hint-arrow line {
+    transform-box: view-box;
+    animation: draw-hint 0.24s cubic-bezier(0.19, 0.7, 0.27, 1);
+  }
+  [data-motion='true'] :is(.move-mark, .grade-tint, .graded-move) {
+    transition:
+      background-color 0.16s ease-out,
+      color 0.16s ease-out;
+  }
+  [data-motion='true'] .turn-icon.move-mark svg {
+    animation: grade-symbol 0.17s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  @keyframes grade-symbol {
+    from {
+      opacity: 0.5;
+      transform: scale(0.76) rotate(-9deg);
+    }
+  }
+  [data-motion='true'] .board [data-square].check::after {
+    animation: appear 0.12s ease-out var(--contact, 0ms) backwards;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes target-in {
+    from {
+      transform: scale(0.72);
+      opacity: 0;
+    }
+  }
+  @keyframes identify {
+    42% {
+      transform: translateY(-6%) scale(1.065);
+    }
+  }
+  @keyframes draw-hint {
+    from {
+      transform: scale(0.08);
+      opacity: 0;
+    }
+  }
+}
