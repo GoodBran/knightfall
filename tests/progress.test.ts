@@ -8,7 +8,6 @@ const puzzles: Puzzle[] = JSON.parse(readFileSync('public/puzzles.json', 'utf8')
 const deck = new Map(puzzles.map((p) => [p[0], p]))
 const state = start(puzzles)
 const id = state.round.id
-const time = { id: '1-' + id, seconds: 65 }
 test('A file carries a bookmark, a partially solved position, and a suspended round between installs', () => {
   const session: Session = {
     ...state,
@@ -17,10 +16,16 @@ test('A file carries a bookmark, a partially solved position, and a suspended ro
     suspended: { ...state.round, played: ['g4f6', 'g7f6'] },
     serial: 2,
   }
-  assert.deepEqual(importProgress(exportProgress(session, time), deck), { session, time })
+  assert.deepEqual(importProgress(exportProgress(session), deck), session)
+})
+test('Older progress files restore without carrying over the puzzle clock', () => {
+  const legacy = { format: 'knightfall.progress.1', session: state, time: { id: '1-' + id, seconds: 65 } }
+  const restored = importProgress(JSON.stringify(legacy), deck)
+  assert.deepEqual(restored, state)
+  assert.equal('time' in JSON.parse(exportProgress(restored)), false)
 })
 test('Reject incompatible files, unknown puzzles, illegal moves and false results before restoring', () => {
-  const encoded = exportProgress(state, time)
+  const encoded = exportProgress(state)
   for (const fields of [
     { saved: [{ id: 'gone', number: 1 }] },
     { filters: { theme: 'missing', level: 2 } },

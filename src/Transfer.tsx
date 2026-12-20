@@ -3,7 +3,7 @@ import { Download, Upload } from 'lucide-react'
 import { Modal } from './Modal'
 import { exportProgress, importProgress, maxFileBytes, type Session } from './progressFile'
 import type { Puzzle } from './game'
-import { read, write } from './storage'
+import { write } from './storage'
 
 export function Transfer({
   state,
@@ -15,15 +15,14 @@ export function Transfer({
   close: () => void
 }) {
   const picker = useRef<HTMLInputElement>(null)
-  const [preview, setPreview] = useState<ReturnType<typeof importProgress>>()
+  const [preview, setPreview] = useState<Session>()
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   async function saveFile() {
     setError('')
     try {
-      const time = read('time', { id: '', seconds: 0 })
       const name = 'Knightfall-' + new Date().toISOString().slice(0, 10) + '.json'
-      const file = new File([exportProgress(state, time)], name, { type: 'application/json' })
+      const file = new File([exportProgress(state)], name, { type: 'application/json' })
       // The iOS share sheet offers Save to Files in a standalone web app.
       if (navigator.maxTouchPoints && navigator.canShare?.({ files: [file] })) {
         await navigator.share({ files: [file] })
@@ -53,11 +52,10 @@ export function Transfer({
   }
   function restore() {
     if (!preview) return
-    if (!write('session', preview.session)) {
+    if (!write('session', preview)) {
       setError('Could not save your progress. Check the available storage on this device.')
       return
     }
-    write('time', preview.time)
     location.reload()
   }
   return (
@@ -65,10 +63,10 @@ export function Transfer({
       <div className="transfer">
         {preview ? (
           <>
-            <h3>Puzzle #{(preview.session.suspended ?? preview.session.round).number}</h3>
+            <h3>Puzzle #{(preview.suspended ?? preview.round).number}</h3>
             <p>
-              {preview.session.solved.toLocaleString()} solved · {preview.session.saved.length} saved · Best
-              streak {preview.session.best}
+              {preview.solved.toLocaleString()} solved · {preview.saved.length} saved · Best streak{' '}
+              {preview.best}
             </p>
             <p>
               Restoring replaces the progress and bookmarks in this copy of Knightfall. Your settings stay

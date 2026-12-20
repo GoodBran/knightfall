@@ -77,10 +77,7 @@ try {
   console.log('Ready, cached', cache.length, 'entries')
   await page.locator('.board[data-theme=alpine]').waitFor()
   assert.doesNotMatch(await page.locator('.message').innerText(), /Mixed tactics/)
-  assert.equal(
-    await page.locator('.message time').evaluate((el) => getComputedStyle(el, '::before').content),
-    'none',
-  )
+  assert.equal(await page.locator('.tray time').count(), 0)
   await btn('More')
   await exact('Offline ready').waitFor()
   await btn('Saved puzzles')
@@ -219,6 +216,7 @@ try {
   await btn('Close')
   await btn('More')
   await btn('Settings')
+  assert.equal(await page.getByRole('switch', { name: 'Show puzzle timer' }).count(), 0)
   const ratings = () => page.getByRole('switch', { name: 'Show difficulty and rating' })
   assert.equal(await ratings().isChecked(), false)
   await ratings().tap()

@@ -13,10 +13,9 @@ import { Chess } from 'chess.js'
 
 export type Session = Progress & { suspended?: Round }
 export const maxFileBytes = 3_000_000
-export type TimerValue = { id: string; seconds: number }
 const format = 'knightfall.progress.1'
-export function exportProgress(session: Session, time: TimerValue) {
-  return JSON.stringify({ format, session, time })
+export function exportProgress(session: Session) {
+  return JSON.stringify({ format, session })
 }
 
 function check(ok: unknown): asserts ok {
@@ -75,11 +74,5 @@ export function importProgress(text: string, deck: Map<string, Puzzle>) {
   validate(s.round)
   if (s.suspended !== undefined) validate(s.suspended)
   check(s.round.review === !!s.suspended && !s.suspended?.review)
-  const current = s.suspended ?? s.round
-  const id = current.number + '-' + current.id
-  const time: TimerValue = {
-    id,
-    seconds: file.time?.id === id && count(file.time.seconds) ? file.time.seconds : 0,
-  }
-  return { session: s, time }
+  return s
 }

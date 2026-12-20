@@ -445,9 +445,7 @@ export function App({ deck }: { deck: Puzzle[] }) {
               inFlight={inFlight}
               puzzle={puzzle}
               state={state}
-              timer={settings.timer && !round.review}
               showRating={settings.showRating}
-              paused={!!sheet}
               last={last}
               history={history}
               mark={result}

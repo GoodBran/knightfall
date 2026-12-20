@@ -1,19 +1,9 @@
-import {
-  type ReactNode,
-  type RefObject,
-  memo,
-  useEffect,
-  useMemo,
-  useState,
-  useLayoutEffect,
-  useRef,
-} from 'react'
+import { type ReactNode, type RefObject, memo, useMemo, useLayoutEffect, useRef } from 'react'
 import {
   ArrowRight,
   Bookmark,
   ChartColumnIncreasing,
   CircleCheck,
-  Clock3,
   Flame,
   Lightbulb,
   RotateCcw,
@@ -33,7 +23,6 @@ import {
 } from './game'
 import { rememberedGrade } from './engine'
 import { colors, fireTier } from './rewards'
-import { read, write } from './storage'
 import { MoveMark, type Mark } from './MoveMark'
 
 // Retain the previous announcement and scores during flight. Actions and
@@ -50,9 +39,7 @@ type Props = {
   inFlight: boolean
   puzzle: Puzzle
   state: Progress
-  timer: boolean
   showRating: boolean
-  paused: boolean
   last: Move
   history: Move[]
   mark?: Mark
@@ -83,28 +70,6 @@ function StreakFire({ count }: { count: number }) {
       />
       <path fill={tip} d="M14 31Q6 29 11 23Q15 20 15 16Q17 19 17 23L19 22Q22 30 14 31Z" />
     </svg>
-  )
-}
-function Timer({ id, paused }: { id: string; paused: boolean }) {
-  const [time, setTime] = useState(() => {
-    const previous = read('time', { id: '', seconds: 0 })
-    return id === previous.id ? previous.seconds : 0
-  })
-  useEffect(() => {
-    if (paused) return
-    const tick = setInterval(() => {
-      if (!document.hidden) setTime((t) => t + 1)
-    }, 1000)
-    return () => clearInterval(tick)
-  }, [paused])
-  useEffect(() => {
-    write('time', { id, seconds: time })
-  }, [id, time])
-  return (
-    <time aria-label="Time spent">
-      <Clock3 aria-hidden />
-      {String(Math.floor(time / 60)).padStart(2, '0')}:{String(time % 60).padStart(2, '0')}
-    </time>
   )
 }
 
@@ -164,9 +129,7 @@ export function Play({
   inFlight,
   puzzle,
   state,
-  timer,
   showRating,
-  paused,
   last,
   history,
   mark,
@@ -188,7 +151,7 @@ export function Play({
   const marked = saved.some((s) => s.id === puzzle[0])
   const complete = !!done && reveal === undefined
   const showMove = playerMove && !hintMove
-  const timeId = number + '-' + round.id
+  const puzzleKey = number + '-' + round.id
   const title =
     reveal !== undefined
       ? 'Solution'
@@ -219,7 +182,7 @@ export function Play({
     <>
       <section className="puzzle-title">
         <div className="puzzle-copy">
-          <h1 key={timeId}>
+          <h1 key={puzzleKey}>
             {review ? 'Review' : 'Puzzle'} {number}
           </h1>
           {showRating && (
@@ -236,8 +199,8 @@ export function Play({
       <section className="tray">
         <div className="turn-row" data-grade={hintMove ? undefined : mark}>
           <AtContact inFlight={inFlight}>
-            <div className="message" data-focused={!!mistake || !!hintMove}>
-              <div role="status">
+            <div className="stats" role="status">
+              <div className="message">
                 <div className="headline">
                   {showMove ? (
                     mark ? (
@@ -252,19 +215,21 @@ export function Play({
                   )}
                   <h2>{title}</h2>
                 </div>
-                <p className="stats" hidden={!info && !streak}>
-                  {info && <span className="detail">{info}</span>}
-                  {!mistake && !hintMove && (
-                    <span className="streak" data-empty={streak === 0} aria-label={streak + ' in a row'}>
-                      <span className="streak-icon" aria-hidden>
-                        <StreakFire count={streak} />
-                      </span>
-                      <strong>{streak}</strong> <span className="streak-label">in a row</span>
-                    </span>
-                  )}
-                </p>
+                {info && <p className="detail">{info}</p>}
               </div>
-              {timer && !done && <Timer key={timeId} id={timeId} paused={paused} />}
+              {!mistake && !hintMove && (
+                <span
+                  role="img"
+                  className="streak"
+                  data-empty={streak === 0}
+                  aria-label={streak + ' in a row'}
+                >
+                  <span className="streak-icon" aria-hidden>
+                    <StreakFire count={streak} />
+                  </span>
+                  <strong>{streak}</strong>
+                </span>
+              )}
             </div>
           </AtContact>
           <button

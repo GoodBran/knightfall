@@ -99,7 +99,6 @@ const toggleLabels = {
   motion: 'Piece animations',
   coords: 'Board coordinates',
   dots: 'Show legal moves',
-  timer: 'Show puzzle timer',
   showRating: 'Show difficulty and rating',
   auto: 'Automatically start next puzzle',
   lines: 'Best move arrow in analysis',

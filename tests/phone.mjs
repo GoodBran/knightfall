@@ -61,8 +61,13 @@ try {
         iconTop: box('.bar .lucide').top,
         label: parseFloat(style('.rank').fontSize),
         themeHidden: !document.querySelector('.stats .detail'),
-        streakPrefix: style('.streak', '::before').content,
-        timerGap: box('.message time').left - box('.stats .streak').right,
+        untimed: !document.querySelector('.tray time'),
+        singleRow: ['.headline', '.streak', '.save'].every((selector) => {
+          const { top, height } = box(selector)
+          return Math.abs(top + height / 2 - box('.turn-row').top - box('.turn-row').height / 2) < 1
+        }),
+        spaced:
+          box('.headline h2').right < box('.streak').left && box('.streak').right <= box('.save').left,
         files: files.map((n) => n.textContent).join(''),
         fileTop: files[0]?.getBoundingClientRect().top,
         boardEnd: box('.board').bottom,
@@ -87,7 +92,7 @@ try {
     assert.equal(await page.locator('.puzzle-title .streak').count(), 0)
     const fire = page.locator('.stats .streak .fire')
     assert.equal(await fire.locator('path').count(), 3)
-    assert.equal((await fire.boundingBox()).width, 16)
+    assert.equal((await fire.boundingBox()).width, 18)
     assert.equal(await page.locator('.rating').count(), 0)
     assert.equal(await page.locator('.turn-row button').count(), 1)
     assert(await button('Save puzzle').isVisible())
@@ -121,8 +126,7 @@ try {
     assert(report.fileTop >= report.boardEnd)
     assert(report.label >= 10)
     assert(report.themeHidden)
-    assert.equal(report.streakPrefix, 'none')
-    assert(report.timerGap >= 0 && report.timerGap <= 10)
+    assert(report.untimed && report.singleRow && report.spaced)
     assert(report.logo > 70)
     assert(report.nav <= 56 && report.title <= 33 && report.top < 230)
     assert(report.toolbar <= 60 && report.minTap >= 44)

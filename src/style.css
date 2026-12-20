@@ -319,15 +319,18 @@ h1 {
   padding-left: 3px;
 }
 .headline {
-  gap: 10px;
+  gap: 8px;
 }
 .headline h2 {
-  font-size: 24px;
+  font-size: 23px;
   line-height: 1.21;
   letter-spacing: -0.032em;
   font-weight: 640;
 }
 
+.headline .stone {
+  margin-inline: 2.5px;
+}
 .stone {
   display: block;
   width: 19px;
@@ -426,56 +429,42 @@ h1 {
   background: color-mix(in srgb, var(--accent) 11%, transparent);
 }
 .stats {
-  justify-content: start;
-  font-size: inherit;
+  flex: 1;
   min-width: 0;
+  gap: 10px;
+}
+.message {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  row-gap: 3px;
+  font-size: 15px;
   letter-spacing: -0.015em;
-  gap: 9px;
 }
-.stats[hidden] {
-  display: none;
-}
-.message[data-focused='true'] time {
-  display: none;
-}
-.message time {
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-}
-.message time .lucide {
-  display: none;
-}
-.message:has(.stats[hidden]) time {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.message:has(.stats[hidden]) time .lucide {
-  display: block;
-  width: 15px;
-  height: 15px;
-}
-.message:has(.stats:not([hidden])) time {
-  margin-left: 9px;
-}
-.message:has(.stats:not([hidden])) time:before,
-.detail + .streak:before {
-  content: '·';
-  margin-right: 9px;
+.message .detail {
+  padding-left: 32px;
+  line-height: 1.3;
+  color: var(--muted);
 }
 .streak {
-  gap: 4px;
+  flex: none;
+  gap: 5px;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  line-height: 22px;
+  padding-right: 14px;
+  margin-right: 5px;
+  border-right: 1px solid var(--line);
 }
-.streak-icon {
-  margin-inline: 1px 2px;
+.streak[data-empty='true'] {
+  display: none;
 }
-.detail + .streak:before {
-  margin-right: 4px;
+.streak strong {
+  font-weight: 630;
 }
 .streak-icon .lucide {
-  height: 17px;
-  width: 16px;
+  width: 18px;
+  height: 21px;
 }
 @media (prefers-reduced-motion: no-preference) {
   [data-motion='true'] button:not([data-square], .bar button) {
@@ -519,39 +508,6 @@ h1 {
   }
 }
 
-.message {
-  display: grid;
-  flex: 1;
-  grid-template-columns: minmax(0, max-content) 1fr;
-  align-items: center;
-  row-gap: 5px;
-  min-width: 0;
-  color: var(--muted);
-  font-size: 16px;
-  letter-spacing: -0.016em;
-}
-.message:not(:has(time)),
-.message:has(.stats[hidden]) {
-  grid-template-columns: minmax(0, 1fr);
-}
-.message [role='status'] {
-  display: contents;
-}
-.headline {
-  grid-column: 1/-1;
-  color: var(--fg);
-}
-.stats .detail {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.stats .streak {
-  flex: none;
-}
-.streak[data-empty='true'] {
-  display: none;
-}
 .headline .turn-icon {
   flex: none;
 }
@@ -800,6 +756,12 @@ h1 {
     width: 17px;
     height: 17px;
   }
+  .headline .stone {
+    margin-inline: 0;
+  }
+  .message .detail {
+    padding-left: 24px;
+  }
   .message {
     font-size: 14px;
     row-gap: 1px;
@@ -821,47 +783,41 @@ h1 {
     height: 21px;
   }
 }
-@container tray (width < 370px) {
-  .message:has(time) .streak-label {
-    display: none;
-  }
-}
 @container tray (width < 320px) {
-  .streak-label {
-    display: none;
-  }
   .stats {
     gap: 5px;
   }
-  .message:has(.stats:not([hidden])) time {
-    margin-left: 5px;
-  }
-  .message:has(.stats:not([hidden])) time:before {
-    margin-right: 5px;
+  .headline h2 {
+    font-size: 18px;
   }
   .message {
     font-size: 13px;
+  }
+  .streak {
+    gap: 3px;
+    font-size: 14px;
+    padding-right: 7px;
+    margin-right: 0;
   }
   .actions button {
     font-size: 11.5px;
   }
 }
-@container tray (width < 250px) {
-  .headline h2 {
-    font-size: 18px;
+@container tray (width < 270px) {
+  .stats {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .message .detail {
+    padding-left: 0;
+  }
+  .streak {
+    border: none;
   }
   .actions button {
     font-size: 11px;
     letter-spacing: -0.035em;
-  }
-  .stats:has(.streak[data-empty='false']) .detail {
-    display: none;
-  }
-  .streak:before {
-    display: none;
-  }
-  .message:has(.streak[data-empty='false']) time {
-    display: none;
   }
 }
 @container tray (height < 108px) {

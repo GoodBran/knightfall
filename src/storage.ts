@@ -10,7 +10,6 @@ export const defaults = {
   coords: true,
   theme: 'alpine',
   auto: false,
-  timer: true,
   showRating: false,
   lines: true,
   autoReply: true,
@@ -19,6 +18,7 @@ export type Settings = typeof defaults
 
 export function loadSettings(): Settings {
   const settings = { ...defaults, ...read<Partial<Settings>>('settings', {}) }
+  if ('timer' in settings) delete settings.timer
   // Older installs can have a retired board color. Keep every other preference.
   if (!Object.hasOwn(boardStyles, settings.theme)) settings.theme = defaults.theme
   return settings
@@ -32,7 +32,7 @@ export function read<T>(name: string, fallback: T): T {
     return fallback
   }
 }
-export function write(name: string, value: Settings | Progress | { id: string; seconds: number }) {
+export function write(name: string, value: Settings | Progress) {
   try {
     localStorage.setItem(key + name, JSON.stringify(value))
     return true
