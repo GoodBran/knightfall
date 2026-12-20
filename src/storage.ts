@@ -11,6 +11,7 @@ export const defaults = {
   timer: true,
   showRating: false,
   lines: true,
+  autoReply: true,
 }
 export type Settings = typeof defaults
 

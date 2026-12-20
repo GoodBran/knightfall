@@ -25,9 +25,10 @@ The [previous address](https://knightfall-puzzles.brancraft.workers.dev/) stays 
 - Fresh installs start with the Ocean board. Open **More → Settings** to choose from four board colors. Existing installs keep their board. Choose **System**, **Light** or **Dark** in **More** to control the appearance. Changes persist on this device. Saved and recent puzzles show the starting board from the solver’s side.
 - Tap the grid at the top left for themes and difficulty. Use **More** to open saved puzzles, statistics and settings. The deck has 6,000 puzzles per difficulty. Unseen puzzles come first in each filter.
 - Hints show the piece, then the move. **Solution** plays out the rest of the line. Any legal checkmate also solves a puzzle.
-- **Analyze** accepts moves for either side. Use the arrows to step through a line, then play a different move to branch. **Solution** loads the puzzle answer. The eye icon hides or shows the best move. Escape returns to the original puzzle. The board uses arrow keys to navigate when focused.
+- **Analyze** starts with **Auto reply** on. Stockfish answers each move you play and can respond to a wrong move you bring into analysis. It runs offline. Your grade stays visible while the evaluation and best line follow the resulting position. Turn off **Auto reply** to play both sides. The device remembers your choice.
+- Use the arrows to step through a line, then play a different move to branch. Reviewing history, comparing suggestions and loading **Solution** leave the engine paused until you play. The eye icon hides or shows the best move. Escape returns to the original puzzle. The board uses arrow keys to navigate when focused.
 - The score favors White when positive and Black when negative. M indicates a forced mate. Evaluations come from a single-threaded WebAssembly worker capped at depth 15 or 110,000 nodes per position. The engine compares two candidate lines. Limited searches can miss tactics.
-- Select a move grade for the icon guide. **Try** plays the stronger move and **Return** restores your variation. **Retry** rewinds one move. Tap **Best line** to load the engine continuation, then step through it.
+- Select a move grade for the icon guide. **Try** plays the stronger move and **Return** restores your variation. **Retry** goes back to the position before your move, including when Stockfish has replied. Tap **Best line** to load the engine continuation, then step through it.
 - Knightfall estimates the change in winning chances for the moving side. A strong sacrifice can earn Brilliant. A clear gap between the best two moves can earn Great. A Miss gives up a winning advantage for an approximately equal position. The [Chess.com move guide](https://support.chess.com/en/articles/8572705-how-are-moves-classified-what-is-a-blunder-or-brilliant-etc) inspired the categories. Knightfall confirms correct moves immediately. Each badge appears once the on-device evaluation finishes. Checkmate earns Best immediately. The solution line and legal mates determine completion independently of these estimates.
 - The small flame below the board counts consecutive first-try solves. It appears after your first win and makes room for hints and retry messages. A wrong move, hint or analysis before finishing makes the solve assisted. An assisted finish, skip or reveal ends the streak. Saved and recent puzzles open as unscored practice and preserve the active round.
 - A completion ring appears beside the puzzle title and leaves the final position visible. Streaks of 3, 5, 10, 25, 50 and 100 unlock distinct symbols, animations and sounds. Milestone celebrations repeat every 25 solves after 50. You can tap **Next puzzle** immediately. The celebrations work offline and follow the animation, sound and vibration settings, including the system preference for reduced motion.
@@ -51,6 +52,8 @@ The development server skips service-worker installation. To test the complete o
 node_modules/.bin/playwright-core install chromium webkit
 npm run test:browser
 node tests/browser.mjs http://127.0.0.1:4207/ webkit
+node tests/analysis.mjs
+node tests/analysis.mjs http://127.0.0.1:4207/ webkit
 node tests/cold-start.mjs
 node tests/play.mjs
 node tests/screens.mjs chromium

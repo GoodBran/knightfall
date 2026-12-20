@@ -2,7 +2,14 @@ import { Chess, type Move } from 'chess.js'
 import { colorName, pieces, play } from './game'
 
 // All stored scores are from White's perspective, even after Black's move.
-export type Score = { cp: number; mate?: number; depth: number; pv: string[]; secondCp?: number }
+export type Score = {
+  cp: number
+  mate?: number
+  depth: number
+  pv: string[]
+  secondCp?: number
+  bestMove?: string
+}
 export function parseInfo(line: string, white: boolean): Score | undefined {
   const score = line.match(/\bscore (cp|mate) (-?\d+) /)
   const depth = line.match(/\bdepth (\d+) /)
@@ -96,12 +103,13 @@ export function grade(move: Move, before: Score, after: Score): Grade {
   return 'Blunder'
 }
 
-export function explain(move: Move, grade: Grade, before: Score, after: Score) {
+export function explain(move: Move, grade: Grade, before: Score, after: Score, response?: Move) {
   const sign = move.color === 'w' ? 1 : -1
   const opponent = colorName(move.color === 'w' ? 'b' : 'w')
   const start = sign * before.cp,
     end = sign * after.cp
   if (move.san.endsWith('#')) return 'Checkmate. The king has no escape.'
+  if (response?.san.endsWith('#')) return opponent + ' delivered checkmate with ' + response.san + '.'
   if (grade === 'Brilliant')
     return (
       'You offer your ' +
@@ -111,15 +119,25 @@ export function explain(move: Move, grade: Grade, before: Score, after: Score) {
   if (before.mate && start > 0 && end < 10000)
     return 'You missed a forced mate in ' + Math.abs(before.mate) + '.'
   if (after.mate && end < 0 && start > -10000)
-    return opponent + ' can force mate in ' + Math.abs(after.mate) + '.'
+    return (
+      opponent + (response ? ' had a forced mate in ' : ' can force mate in ') + Math.abs(after.mate) + '.'
+    )
   if (after.mate && end > 0) return 'This forces mate in ' + Math.abs(after.mate) + '.'
   if (grade === 'Great')
     return 'Only this move keeps the position ' + (end >= 180 ? 'winning.' : 'competitive.')
   if (grade === 'Miss') return 'A winning position is now roughly equal.'
   if (grade === 'Blunder' || grade === 'Mistake' || grade === 'Inaccuracy') {
-    const reply = after.pv.length ? play(new Chess(move.after), after.pv[0]) : null
+    const reply = response ?? (after.pv.length ? play(new Chess(move.after), after.pv[0]) : null)
     if (reply?.captured)
-      return opponent + ' can take your ' + pieces[reply.captured] + ' with ' + reply.san + '.'
+      return (
+        opponent +
+        (response ? ' took your ' : ' can take your ') +
+        pieces[reply.captured] +
+        ' with ' +
+        reply.san +
+        '.'
+      )
+    if (response) return opponent + ' played ' + response.san + ' and improved the position.'
     if (reply) return opponent + ' can respond with ' + reply.san + ' and improve the position.'
     return 'This gives up part of your advantage.'
   }

@@ -20,11 +20,19 @@ import {
 } from 'lucide-react'
 import { type Chess, type Move } from 'chess.js'
 import { colorName, notation, position } from './game'
-import { explain, formatScore, variation } from './grading'
+import { explain, formatScore, variation, type Grade, type Score } from './grading'
 import { rememberedGrade, type useEvaluation } from './engine'
 import { MoveMark } from './MoveMark'
 
-export type Line = { moves: string[]; at: number; original?: Line }
+export type Line = {
+  moves: string[]
+  at: number
+  original?: Line
+  pendingReply?: boolean
+  // After an automatic reply, keep grading the player's move while the
+  // evaluation bar and best line follow the new position.
+  verdict?: { move: Move; before: Score; score: Score; grade: Grade }
+}
 type Props = {
   report: ReturnType<typeof useEvaluation>
   start: string
@@ -38,12 +46,15 @@ type Props = {
   flip: () => void
   reset: () => void
   solve: () => void
-  compare: (best: string) => void
+  compare: (best: string, from: number) => void
   follow: (moves: string[]) => void
   restore: () => void
   grades: () => void
   showArrow: boolean
   toggleArrow: () => void
+  autoReply: boolean
+  awaitingReply: boolean
+  toggleReply: () => void
 }
 
 function MoveHistory({
@@ -105,7 +116,7 @@ export function Analysis({
   number,
   line,
   game,
-  move,
+  move: last,
   exit,
   step,
   flip,
@@ -117,11 +128,18 @@ export function Analysis({
   grades,
   showArrow,
   toggleArrow,
+  autoReply,
+  awaitingReply,
+  toggleReply,
 }: Props) {
-  const { grade, score, before, error } = report
+  const { score, error } = report
+  const { grade, before, score: after } = line.verdict ?? report
+  const move = line.verdict?.move ?? last
+  const response = line.verdict ? last : undefined
+  const retryAt = line.at - (response ? 2 : 1)
   const pv = score ? variation(game.fen(), score.pv) : []
   const alternative =
-    move && before && grade && !game.isCheckmate() && before.pv[0] && before.pv[0] !== move.lan
+    move && before && grade && !move.san.endsWith('#') && before.pv[0] && before.pv[0] !== move.lan
       ? variation(move.before, before.pv.slice(0, 1))[0]
       : undefined
   const moves = useMemo(() => position(start, line.moves).history, [start, line.moves])
@@ -136,9 +154,10 @@ export function Analysis({
 
   const compared = line.original?.moves[line.original.at - 1]
   const priorMove =
-    compared && line.original
+    line.original?.verdict?.move.san ??
+    (compared && line.original
       ? position(start, line.original.moves, line.original.at).history.at(-1)?.san
-      : undefined
+      : undefined)
   return (
     <section className="analysis-panel panel">
       <div className="analysis-banner">
@@ -148,6 +167,19 @@ export function Analysis({
               <ArrowLeft /> <span>Back to puzzle</span>
             </button>
             <div>
+              <button
+                role="switch"
+                className="auto-reply"
+                aria-label="Auto reply"
+                aria-checked={autoReply}
+                title="Have Stockfish respond to your moves"
+                onClick={toggleReply}
+              >
+                <span>
+                  Auto<span> reply</span>
+                </span>
+                <i aria-hidden />
+              </button>
               <button
                 onClick={toggleArrow}
                 title={showArrow ? 'Hide best move arrow' : 'Show best move arrow'}
@@ -166,8 +198,15 @@ export function Analysis({
           <MoveHistory line={line} moves={moves} step={step} setup={setup} number={number} />
           <div className="eval">
             <div className="engine-name">
-              <Cpu size={17} /> <b>Stockfish 19</b>
-              <span>{score && !terminal ? 'Depth ' + score.depth : terminal}</span>
+              {awaitingReply ? <LoaderCircle className="spin" size={17} /> : <Cpu size={17} />}
+              <b role="status">
+                {awaitingReply
+                  ? 'Stockfish thinking…'
+                  : response
+                    ? 'Stockfish played ' + response.san
+                    : 'Stockfish 19'}
+              </b>
+              <span>{score && !terminal && !awaitingReply ? 'Depth ' + score.depth : terminal}</span>
               <strong data-evaluation>{score ? formatScore(score) : '…'}</strong>
             </div>
             <div
@@ -189,7 +228,7 @@ export function Analysis({
           ) : (
             <div className="verdict" data-grade={grade} aria-live="polite">
               <div className="grade-line">
-                {grade && move && before && score ? (
+                {grade && move && before && after ? (
                   <>
                     <button
                       className="grade-title"
@@ -203,7 +242,7 @@ export function Analysis({
                       <CircleHelp />
                     </button>
                     <small>
-                      {formatScore(before)} <ArrowRight /> {formatScore(score)}
+                      {formatScore(before)} <ArrowRight /> {formatScore(after)}
                     </small>
                   </>
                 ) : (
@@ -218,11 +257,13 @@ export function Analysis({
                 )}
               </div>
               <p>
-                {grade && move && before && score
-                  ? explain(move, grade, before, score)
+                {grade && move && before && after
+                  ? explain(move, grade, before, after, response)
                   : move
                     ? turn
-                    : 'Play either side to explore this position.'}
+                    : autoReply
+                      ? 'Stockfish will reply as ' + colorName(game.turn() === 'w' ? 'b' : 'w') + '.'
+                      : 'Play either side to explore this position.'}
               </p>
               {(line.original || (alternative && before)) && (
                 <div className="compare">
@@ -233,13 +274,13 @@ export function Analysis({
                   ) : (
                     alternative &&
                     before && (
-                      <button onClick={() => compare(before.pv[0])}>
+                      <button onClick={() => compare(before.pv[0], retryAt)}>
                         <Repeat2 /> Try {alternative}
                       </button>
                     )
                   )}
                   {move && (
-                    <button onClick={() => step(line.at - 1)}>
+                    <button onClick={() => step(retryAt)}>
                       <RotateCcw /> Retry
                     </button>
                   )}
@@ -254,7 +295,7 @@ export function Analysis({
             ) : (
               <button
                 aria-label={'Play best line, ' + pv.join(' ')}
-                disabled={!report.ready}
+                disabled={!report.ready || awaitingReply}
                 onClick={() => follow(score.pv.slice(0, 6))}
               >
                 <strong>{pv.join('  ')}</strong>

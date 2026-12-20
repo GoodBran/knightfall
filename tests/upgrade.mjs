@@ -92,6 +92,7 @@ try {
   await next.getByRole('button', { name: 'Remove bookmark' }).waitFor()
   await next.locator('[data-square=f6][aria-label*="Black pawn"]').waitFor()
   await next.getByRole('button', { name: 'Analyze', exact: true }).tap()
+  assert(await next.getByRole('switch', { name: 'Auto reply' }).isChecked())
   await next.getByText('M1', { exact: true }).first().waitFor()
   assert.deepEqual(errors, [])
   console.log(

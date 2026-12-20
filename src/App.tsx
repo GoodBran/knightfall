@@ -102,6 +102,8 @@ export function App({ deck }: { deck: Puzzle[] }) {
     [line, attempt, chess],
   )
   const report = useEvaluation(evaluated, attempt, !!line || !!attempt)
+  const gameOver = !!line && chess.isGameOver()
+  const awaitingReply = !!line?.pendingReply && settings.autoReply && !gameOver && !report.error
   const last = bounce && mistake ? mistake : (actual ?? setup)
   const shown = useMemo(
     () => (bounce && mistake ? position(startFen, [...played, mistake.lan]).chess : chess),
@@ -152,6 +154,24 @@ export function App({ deck }: { deck: Puzzle[] }) {
   function afterContact(pause: number) {
     return pause + (motion ? Math.max(0, contactAt.current - performance.now()) : 0)
   }
+  // Only a new player move requests an answer. Seeking, loading a variation
+  // and Stockfish's own move must all leave the position still.
+  const { ready, grade, before, score } = report
+  useEffect(() => {
+    if (!line || !awaitingReply || sheet || !actual || !ready || !grade || !before || !score?.bestMove)
+      return
+    const bestMove = score.bestMove
+    const id = setTimeout(() => {
+      queue('reply')
+      setLine({
+        moves: [...line.moves, bestMove],
+        at: line.at + 1,
+        original: line.original,
+        verdict: { move: actual, before, score, grade },
+      })
+    }, afterContact(450))
+    return () => clearTimeout(id)
+  }, [line, awaitingReply, sheet, actual, ready, grade, before, score, motion])
   useEffect(() => {
     if (!replying) return
     const reply = setTimeout(() => {
@@ -230,8 +250,14 @@ export function App({ deck }: { deck: Puzzle[] }) {
   }
   function move(m: Move) {
     if (line) {
+      if (awaitingReply || gameOver) return
       queue('move')
-      setLine({ moves: [...moves.slice(0, cursor), m.lan], at: cursor + 1, original: line.original })
+      setLine({
+        moves: [...moves.slice(0, cursor), m.lan],
+        at: cursor + 1,
+        original: line.original,
+        pendingReply: settings.autoReply,
+      })
       return
     }
     if (done || busy) return
@@ -263,7 +289,11 @@ export function App({ deck }: { deck: Puzzle[] }) {
     setReveal(undefined)
     if (!done) patchRound({ missed: true })
     const variations = done ? played : mistake ? [...played, mistake.lan] : played
-    setLine({ moves: variations, at: reveal ?? (done ? 0 : variations.length) })
+    setLine({
+      moves: variations,
+      at: reveal ?? (done ? 0 : variations.length),
+      pendingReply: settings.autoReply && !done && !!mistake,
+    })
   }
   function exit() {
     setFlipped(false)
@@ -272,12 +302,16 @@ export function App({ deck }: { deck: Puzzle[] }) {
   function step(at: number) {
     if (!line || at < 0 || at > moves.length || at === cursor) return
     queue('step')
-    setLine({ ...line, at })
+    setLine({ moves, at, original: line.original })
   }
-  function compare(best: string) {
-    if (!line || !cursor) return
+  function compare(best: string, from: number) {
+    if (!line || from < 0) return
     queue('step')
-    setLine({ moves: [...moves.slice(0, cursor - 1), best], at: cursor, original: line })
+    setLine({
+      moves: [...moves.slice(0, from), best],
+      at: from + 1,
+      original: { ...line, pendingReply: false },
+    })
   }
   useEffect(() => {
     if (!line || sheet) return
@@ -325,7 +359,13 @@ export function App({ deck }: { deck: Puzzle[] }) {
     const id = setTimeout(() => setLate(attempt), afterContact(145))
     return () => clearTimeout(id)
   }, [busy, result, attempt, motion])
-  const badge = line ? assessed : done || (busy && late !== attempt) ? result : undefined
+  const badge = line
+    ? line.verdict
+      ? undefined
+      : assessed
+    : done || (busy && late !== attempt)
+      ? result
+      : undefined
   const controls = { close: () => open(null) }
   return (
     <div ref={app} className="app" data-motion={motion} data-theme={settings.theme}>
@@ -354,9 +394,15 @@ export function App({ deck }: { deck: Puzzle[] }) {
             hint={tip && origin(tip.lan)}
             badge={badge}
             arrow={
-              line ? (settings.lines ? report.score?.pv[0] : undefined) : hint === 2 ? tip?.lan : undefined
+              line
+                ? settings.lines && !awaitingReply
+                  ? report.score?.pv[0]
+                  : undefined
+                : hint === 2
+                  ? tip?.lan
+                  : undefined
             }
-            disabled={line ? chess.isGameOver() : !!done || busy}
+            disabled={line ? gameOver || awaitingReply : !!done || busy}
             onMove={move}
           />
           {line ? (
@@ -368,6 +414,12 @@ export function App({ deck }: { deck: Puzzle[] }) {
               number={round.number}
               report={report}
               line={line}
+              autoReply={settings.autoReply}
+              awaitingReply={awaitingReply}
+              toggleReply={() => {
+                if (line.pendingReply) setLine({ ...line, pendingReply: false })
+                change({ ...settings, autoReply: !settings.autoReply })
+              }}
               exit={exit}
               step={step}
               flip={() => setFlipped((f) => !f)}
@@ -380,7 +432,7 @@ export function App({ deck }: { deck: Puzzle[] }) {
                 setLine({
                   moves: [...moves.slice(0, cursor), ...pv],
                   at: cursor + 1,
-                  original: line.original ?? line,
+                  original: line.original ?? { ...line, pendingReply: false },
                 })
               }}
               restore={() => setLine(line.original)}
@@ -429,7 +481,9 @@ export function App({ deck }: { deck: Puzzle[] }) {
       {sheet === 'filters' && <Picker {...controls} deck={deck} filters={state.filters} apply={advance} />}
       {sheet === 'offline' && <Offline {...controls} {...offline} />}
       {sheet === 'about' && <About {...controls} />}
-      {sheet === 'grades' && <Grades {...controls} current={line ? report.grade : undefined} />}
+      {sheet === 'grades' && (
+        <Grades {...controls} current={line ? (line.verdict?.grade ?? report.grade) : undefined} />
+      )}
       {(sheet === 'stats' || sheet === 'saved') && (
         <Library
           {...controls}

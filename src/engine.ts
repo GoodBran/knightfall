@@ -48,7 +48,13 @@ class Engine {
       let last: Score | undefined
       this.worker.postMessage('position fen ' + fen)
       const score = await this.command<Score | undefined>('go depth 15 nodes 110000', (line, done) => {
-        if (line.startsWith('bestmove')) return done(last)
+        if (line.startsWith('bestmove')) {
+          // Only a completed search can move a piece. The live PV may still change.
+          const bestMove = line.split(' ')[1]
+          if (!last || !game.moves({ verbose: true }).some((move) => move.lan === bestMove))
+            return done(undefined)
+          return done({ ...last, bestMove })
+        }
         const info = updateSearch(last, line, game.turn() === 'w')
         if (info && info !== last) {
           last = info

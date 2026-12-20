@@ -415,13 +415,14 @@ export function About({ close }: { close: () => void }) {
           <ShieldCheck /> Stockfish analysis
         </h3>
         <p>
-          Move either side, step backward, and try a different line. Positive values favor White, negative
-          values favor Black. M indicates a forced mate.
+          With Auto reply on, Stockfish answers each move you play. Turn it off to move both sides. Use the
+          arrows to review the line at your own pace.
         </p>
+        <p>Positive values favor White, negative values favor Black. M indicates a forced mate.</p>
         <p>
           Tap a grade for its meaning. Try the suggested move to compare it with yours, or tap Retry to play
-          again from the previous position. Tap the best line to play its first move, then step forward to
-          see the rest.
+          again from before your move and the reply. Tap the best line to play its first move, then step
+          forward to see the rest.
         </p>
         <h3>Credits</h3>
         <p>

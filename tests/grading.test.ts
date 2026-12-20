@@ -45,6 +45,27 @@ test('the same loss of winning chances earns the same grade for either side', ()
     /missed a forced mate in 2/,
   )
 })
+test('the verdict describes the actual engine reply once it has been played', () => {
+  const game = new Chess()
+  const before = { cp: 0, depth: 15, pv: ['e2e4'] }
+  const after = { cp: -300, depth: 15, pv: ['d8d5'] }
+  game.move('e4')
+  game.move('d5')
+  const pawn = game.move('exd5')
+  assert.equal(explain(pawn, 'Mistake', before, after), 'Black can take your pawn with Qxd5.')
+  assert.equal(
+    explain(pawn, 'Mistake', before, after, game.move('Qxd5')),
+    'Black took your pawn with Qxd5.',
+  )
+  game.reset()
+  game.move('f3')
+  game.move('e5')
+  const blunder = game.move('g4')
+  assert.equal(
+    explain(blunder, 'Blunder', before, { ...after, mate: -1 }, game.move('Qh4#')),
+    'Black delivered checkmate with Qh4#.',
+  )
+})
 test('grade scores from the mover perspective, with credit for a sound sacrifice', () => {
   const score = (cp: number, move: string) => ({ cp, depth: 15, pv: [move] })
   const game = new Chess()
