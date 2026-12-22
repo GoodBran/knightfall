@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256" role="img" aria-label="Rook">
+  <defs>
+    <linearGradient id="gm-field" x1=".15" y1="0" x2=".8" y2="1">
+      <stop stop-color="#57e9bd"/><stop offset=".44" stop-color="#0abd95"/><stop offset="1" stop-color="#008476"/>
+    </linearGradient>
+    <radialGradient id="gm-light" cx=".25" cy="0" r=".77">
+      <stop stop-color="#c4ff9f" stop-opacity=".42"/><stop offset="1" stop-color="#29eda4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gm-stone" x1="0" y1="0" x2=".56" y2=".97">
+      <stop stop-color="#fff"/><stop offset=".64" stop-color="#fff"/><stop offset="1" stop-color="#d2fff2"/>
+    </linearGradient>
+    <linearGradient id="gm-wall" x1=".33" y1="1" x2=".33" y2=".05">
+      <stop stop-color="#eefffa"/><stop offset="1" stop-color="#a2f4e5"/>
+    </linearGradient>
+    <linearGradient id="gm-floor" x1="0" y1="0" x2="1" y2=".2">
+      <stop stop-color="#c9f9e6"/><stop offset=".38" stop-color="#fff"/><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#cffbf4"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#gm-field)" d="M0 0h256v256H0z"/>
+  <path fill="url(#gm-light)" d="M0 0h256v256H0z"/>
+  <g id="gm-symbol" transform="translate(0 -3)">
+    <path fill="url(#gm-stone)" d="M56 60Q56 51 65 51H81Q90 51 90 60V75H110V60Q110 51 119 51H137Q146 51 146 60V75H166V60Q166 51 175 51H191Q200 51 200 60V83Q200 90 195 95L132 158Q125 165 118 158L94 134A9.2 9.2 0 0 1 107 121L125 139L163 101H67L61 95Q56 90 56 83Z"/>
+    <path fill="url(#gm-wall)" d="M67 101L80 114L74 163Q73 170 67 176L62 181H194L189 176Q183 170 182 163L177 128L139 166Q125 180 111 166L87 142A19.8 19.8 0 0 1 115 114L125 124L148 101Z"/>
+    <path fill="url(#gm-floor)" d="M64 190H192Q201 190 205 199L206 203Q208 211 200 211H56Q48 211 50 203L51 199Q55 190 64 190Z"/>
+  </g>
+</svg>

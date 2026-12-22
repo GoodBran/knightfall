@@ -6,3 +6,7 @@ dist/
 .DS_Store
 *.log
 test-results/
+ios/build/
+ios/DerivedData*/
+xcuserdata/
+*.xcuserstate

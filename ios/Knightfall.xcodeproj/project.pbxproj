@@ -1,0 +1,642 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0AF1283ABC71137E01869A53 /* puzzles.json in Resources */ = {isa = PBXBuildFile; fileRef = B4EC0421FE2472BF88E4317C /* puzzles.json */; };
+		1F5CD29AC5916767DE06944A /* TransferView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52455C23C603A6BC010447E8 /* TransferView.swift */; };
+		2C6AC800FF5DEB8CACE4495E /* Stockfish.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FEAFD0BD88F63FC23F99021 /* Stockfish.swift */; };
+		33B5437479B82AB580613FEB /* KnightfallTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DCF811125608134D81D6B9A /* KnightfallTests.swift */; };
+		3AEF64D14280B07BE174BB9A /* Game.swift in Sources */ = {isa = PBXBuildFile; fileRef = 235FAD090DAA1C492F65FE0B /* Game.swift */; };
+		3C70B82271C9F36D77BAD5F6 /* audio in Resources */ = {isa = PBXBuildFile; fileRef = 4347F3B0CB93DD0D9D29914B /* audio */; };
+		4671151A63C474CC02AA82D4 /* PlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 889180819121CA93E01B11AE /* PlayView.swift */; };
+		526A5C7A132B7C22B5797161 /* Effects.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F7958A2C036151E6F80D85 /* Effects.swift */; };
+		544BAF8EB0B41A0C7C41AE79 /* KnightfallApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 047EE6A812E9AF21C951C71B /* KnightfallApp.swift */; };
+		5DBD721D59844E8A7E23834F /* step3.wav in Resources */ = {isa = PBXBuildFile; fileRef = D5E9D0F9BAF089B4AAAE2B49 /* step3.wav */; };
+		732E5B47B8F02FA178B4532C /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7100FF379B488287374B86A /* Components.swift */; };
+		8D2F4033E98565DCB5407A72 /* AnalysisView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABE30057D97AAFF64C8504A3 /* AnalysisView.swift */; };
+		95B76B96BFDBB9DE7C715282 /* KnightfallUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE2B9CCCF4836B745E1C1517 /* KnightfallUITests.swift */; };
+		A6EB729CFA0B5ABE5A6A4DE6 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E315E55F1F81BBA35AB8D2DC /* PrivacyInfo.xcprivacy */; };
+		BF644F4F0C788B63E49DBE8D /* Panels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 513D9D1D37784E8C4D6D9ADE /* Panels.swift */; };
+		BF70F6B91B7BFC7DBB75316F /* step1.wav in Resources */ = {isa = PBXBuildFile; fileRef = B87CE93FE32DB0B32081C611 /* step1.wav */; };
+		C3B1C9B41EA0205F0E2AE109 /* GameCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 420B3E768C32668E3A1E006B /* GameCore.swift */; };
+		C50B476871BC0ED291525D5E /* step2.wav in Resources */ = {isa = PBXBuildFile; fileRef = BEA874CC2EB83977A64606CE /* step2.wav */; };
+		D8087193157EB04A6A28CA08 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2485DA2BEFEA0759B5C85AEE /* Assets.xcassets */; };
+		E197F022D9F482A4CDBB2A8F /* Board.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E20F380B0B50C03F6B1C09C /* Board.swift */; };
+		FA0EE5F82A4CCF80BD366754 /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = E17A0AF681988C4F62C80571 /* Preferences.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		6DC723B4A59167400B39CC3C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9FE6674644AC6B5BFF3FFFC1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 26E3CBC2D30A850439516829;
+			remoteInfo = Knightfall;
+		};
+		FF53BD5801FF1698FEA9A8B8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9FE6674644AC6B5BFF3FFFC1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 26E3CBC2D30A850439516829;
+			remoteInfo = Knightfall;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		047EE6A812E9AF21C951C71B /* KnightfallApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KnightfallApp.swift; sourceTree = "<group>"; };
+		0DCF811125608134D81D6B9A /* KnightfallTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KnightfallTests.swift; sourceTree = "<group>"; };
+		1D61278FEDB97CF252F966F8 /* Rook.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Rook.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		235FAD090DAA1C492F65FE0B /* Game.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Game.swift; sourceTree = "<group>"; };
+		2485DA2BEFEA0759B5C85AEE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3E20F380B0B50C03F6B1C09C /* Board.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Board.swift; sourceTree = "<group>"; };
+		420B3E768C32668E3A1E006B /* GameCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCore.swift; sourceTree = "<group>"; };
+		4347F3B0CB93DD0D9D29914B /* audio */ = {isa = PBXFileReference; lastKnownFileType = folder; name = audio; path = ../public/audio; sourceTree = SOURCE_ROOT; };
+		4FEAFD0BD88F63FC23F99021 /* Stockfish.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stockfish.swift; sourceTree = "<group>"; };
+		513D9D1D37784E8C4D6D9ADE /* Panels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Panels.swift; sourceTree = "<group>"; };
+		52455C23C603A6BC010447E8 /* TransferView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferView.swift; sourceTree = "<group>"; };
+		77045BF55FD946BA10325A8C /* KnightfallUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = KnightfallUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		889180819121CA93E01B11AE /* PlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayView.swift; sourceTree = "<group>"; };
+		A1F7958A2C036151E6F80D85 /* Effects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Effects.swift; sourceTree = "<group>"; };
+		ABE30057D97AAFF64C8504A3 /* AnalysisView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalysisView.swift; sourceTree = "<group>"; };
+		B171F63194C2231DEF8ECF86 /* KnightfallTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = KnightfallTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B4EC0421FE2472BF88E4317C /* puzzles.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = puzzles.json; sourceTree = "<group>"; };
+		B87CE93FE32DB0B32081C611 /* step1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = step1.wav; sourceTree = "<group>"; };
+		BE2B9CCCF4836B745E1C1517 /* KnightfallUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KnightfallUITests.swift; sourceTree = "<group>"; };
+		BEA874CC2EB83977A64606CE /* step2.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = step2.wav; sourceTree = "<group>"; };
+		D5E9D0F9BAF089B4AAAE2B49 /* step3.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = step3.wav; sourceTree = "<group>"; };
+		D7100FF379B488287374B86A /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		D7520BC20320F5C39BD5492B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		E17A0AF681988C4F62C80571 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
+		E315E55F1F81BBA35AB8D2DC /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		191BB234D6D42C80D9A38D61 /* chesspuzzle */ = {
+			isa = PBXGroup;
+			children = (
+				61BC680997113E0B4ED4DD7A /* public */,
+			);
+			name = chesspuzzle;
+			path = ..;
+			sourceTree = "<group>";
+		};
+		41D652336428FEDB60CE8DE4 /* Knightfall */ = {
+			isa = PBXGroup;
+			children = (
+				ABE30057D97AAFF64C8504A3 /* AnalysisView.swift */,
+				2485DA2BEFEA0759B5C85AEE /* Assets.xcassets */,
+				3E20F380B0B50C03F6B1C09C /* Board.swift */,
+				D7100FF379B488287374B86A /* Components.swift */,
+				A1F7958A2C036151E6F80D85 /* Effects.swift */,
+				235FAD090DAA1C492F65FE0B /* Game.swift */,
+				420B3E768C32668E3A1E006B /* GameCore.swift */,
+				D7520BC20320F5C39BD5492B /* Info.plist */,
+				047EE6A812E9AF21C951C71B /* KnightfallApp.swift */,
+				513D9D1D37784E8C4D6D9ADE /* Panels.swift */,
+				889180819121CA93E01B11AE /* PlayView.swift */,
+				E17A0AF681988C4F62C80571 /* Preferences.swift */,
+				E315E55F1F81BBA35AB8D2DC /* PrivacyInfo.xcprivacy */,
+				4FEAFD0BD88F63FC23F99021 /* Stockfish.swift */,
+				52455C23C603A6BC010447E8 /* TransferView.swift */,
+				73132C14C3504F2B290A02B0 /* Sounds */,
+			);
+			path = Knightfall;
+			sourceTree = "<group>";
+		};
+		4551813BBE4DC2C56A122CDF /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				0DCF811125608134D81D6B9A /* KnightfallTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		61BC680997113E0B4ED4DD7A /* public */ = {
+			isa = PBXGroup;
+			children = (
+				4347F3B0CB93DD0D9D29914B /* audio */,
+				B4EC0421FE2472BF88E4317C /* puzzles.json */,
+			);
+			path = public;
+			sourceTree = "<group>";
+		};
+		73132C14C3504F2B290A02B0 /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				B87CE93FE32DB0B32081C611 /* step1.wav */,
+				BEA874CC2EB83977A64606CE /* step2.wav */,
+				D5E9D0F9BAF089B4AAAE2B49 /* step3.wav */,
+			);
+			path = Sounds;
+			sourceTree = "<group>";
+		};
+		8655AFA113AFCB267D78516A /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				BE2B9CCCF4836B745E1C1517 /* KnightfallUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		EE245D5BC67263F5C9C56DFE = {
+			isa = PBXGroup;
+			children = (
+				191BB234D6D42C80D9A38D61 /* chesspuzzle */,
+				41D652336428FEDB60CE8DE4 /* Knightfall */,
+				4551813BBE4DC2C56A122CDF /* Tests */,
+				8655AFA113AFCB267D78516A /* UITests */,
+				FC13572FC7BD1342167371B2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FC13572FC7BD1342167371B2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B171F63194C2231DEF8ECF86 /* KnightfallTests.xctest */,
+				77045BF55FD946BA10325A8C /* KnightfallUITests.xctest */,
+				1D61278FEDB97CF252F966F8 /* Rook.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		26E3CBC2D30A850439516829 /* Knightfall */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6C4701EDDCB97FE849DA2FD5 /* Build configuration list for PBXNativeTarget "Knightfall" */;
+			buildPhases = (
+				455F88D4D820AF67B30D60CF /* Sources */,
+				247D8656BBF3A43E815A9E51 /* Resources */,
+				88FC0F485F4298DEE11A221D /* Bundle chess rules and offline Stockfish */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Knightfall;
+			packageProductDependencies = (
+			);
+			productName = Knightfall;
+			productReference = 1D61278FEDB97CF252F966F8 /* Rook.app */;
+			productType = "com.apple.product-type.application";
+		};
+		476B18162A639C44B6975677 /* KnightfallTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B7955D9A8BA67271406B41B1 /* Build configuration list for PBXNativeTarget "KnightfallTests" */;
+			buildPhases = (
+				AF7BAF6E29FEE4DA913C15FE /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7205531882602E1EBE2B35FA /* PBXTargetDependency */,
+			);
+			name = KnightfallTests;
+			packageProductDependencies = (
+			);
+			productName = KnightfallTests;
+			productReference = B171F63194C2231DEF8ECF86 /* KnightfallTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B90A3686DA44BBF93DE09F16 /* KnightfallUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 98B1E507CCDFE359B9A7091E /* Build configuration list for PBXNativeTarget "KnightfallUITests" */;
+			buildPhases = (
+				E482B59F0F2097EFE94F6315 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DA2B822C67E697E96EC1E657 /* PBXTargetDependency */,
+			);
+			name = KnightfallUITests;
+			packageProductDependencies = (
+			);
+			productName = KnightfallUITests;
+			productReference = 77045BF55FD946BA10325A8C /* KnightfallUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9FE6674644AC6B5BFF3FFFC1 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					26E3CBC2D30A850439516829 = {
+						DevelopmentTeam = 35YN8YDCG3;
+						ProvisioningStyle = Automatic;
+					};
+					476B18162A639C44B6975677 = {
+						DevelopmentTeam = 35YN8YDCG3;
+						ProvisioningStyle = Automatic;
+					};
+					B90A3686DA44BBF93DE09F16 = {
+						DevelopmentTeam = 35YN8YDCG3;
+						ProvisioningStyle = Automatic;
+						TestTargetID = 26E3CBC2D30A850439516829;
+					};
+				};
+			};
+			buildConfigurationList = A9E4A577C3C78C1FF23E83DA /* Build configuration list for PBXProject "Knightfall" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = EE245D5BC67263F5C9C56DFE;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				26E3CBC2D30A850439516829 /* Knightfall */,
+				476B18162A639C44B6975677 /* KnightfallTests */,
+				B90A3686DA44BBF93DE09F16 /* KnightfallUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		247D8656BBF3A43E815A9E51 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D8087193157EB04A6A28CA08 /* Assets.xcassets in Resources */,
+				A6EB729CFA0B5ABE5A6A4DE6 /* PrivacyInfo.xcprivacy in Resources */,
+				3C70B82271C9F36D77BAD5F6 /* audio in Resources */,
+				0AF1283ABC71137E01869A53 /* puzzles.json in Resources */,
+				BF70F6B91B7BFC7DBB75316F /* step1.wav in Resources */,
+				C50B476871BC0ED291525D5E /* step2.wav in Resources */,
+				5DBD721D59844E8A7E23834F /* step3.wav in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		88FC0F485F4298DEE11A221D /* Bundle chess rules and offline Stockfish */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Bundle chess rules and offline Stockfish";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "sh \"$SRCROOT/bundle.sh\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		455F88D4D820AF67B30D60CF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8D2F4033E98565DCB5407A72 /* AnalysisView.swift in Sources */,
+				E197F022D9F482A4CDBB2A8F /* Board.swift in Sources */,
+				732E5B47B8F02FA178B4532C /* Components.swift in Sources */,
+				526A5C7A132B7C22B5797161 /* Effects.swift in Sources */,
+				3AEF64D14280B07BE174BB9A /* Game.swift in Sources */,
+				C3B1C9B41EA0205F0E2AE109 /* GameCore.swift in Sources */,
+				544BAF8EB0B41A0C7C41AE79 /* KnightfallApp.swift in Sources */,
+				BF644F4F0C788B63E49DBE8D /* Panels.swift in Sources */,
+				4671151A63C474CC02AA82D4 /* PlayView.swift in Sources */,
+				FA0EE5F82A4CCF80BD366754 /* Preferences.swift in Sources */,
+				2C6AC800FF5DEB8CACE4495E /* Stockfish.swift in Sources */,
+				1F5CD29AC5916767DE06944A /* TransferView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AF7BAF6E29FEE4DA913C15FE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				33B5437479B82AB580613FEB /* KnightfallTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E482B59F0F2097EFE94F6315 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				95B76B96BFDBB9DE7C715282 /* KnightfallUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7205531882602E1EBE2B35FA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 26E3CBC2D30A850439516829 /* Knightfall */;
+			targetProxy = FF53BD5801FF1698FEA9A8B8 /* PBXContainerItemProxy */;
+		};
+		DA2B822C67E697E96EC1E657 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 26E3CBC2D30A850439516829 /* Knightfall */;
+			targetProxy = 6DC723B4A59167400B39CC3C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		01CF61F6E40B820861F0A3AF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 3;
+				INFOPLIST_FILE = Knightfall/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Rook;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.puzzle-games";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.goodbran.knightfall;
+				PRODUCT_MODULE_NAME = Knightfall;
+				PRODUCT_NAME = Rook;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		0E426B5D2BE1B878410AF930 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.goodbran.KnightfallTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Rook.app/Rook";
+			};
+			name = Release;
+		};
+		0E838F8EA3252FB644474B3F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 3;
+				INFOPLIST_FILE = Knightfall/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Rook;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.puzzle-games";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.goodbran.knightfall;
+				PRODUCT_MODULE_NAME = Knightfall;
+				PRODUCT_NAME = Rook;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		3D5C4DEEB52300517604D547 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 35YN8YDCG3;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		44A3380B2F1937CB12A0FB8E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 35YN8YDCG3;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		48F33E9E20A2AAB421540ADD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.goodbran.KnightfallTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Rook.app/Rook";
+			};
+			name = Debug;
+		};
+		A464B84C369B6931A9F53B36 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.goodbran.KnightfallUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Knightfall;
+			};
+			name = Debug;
+		};
+		C6D8D41CAB3D51BF2ACEC08A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.goodbran.KnightfallUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Knightfall;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6C4701EDDCB97FE849DA2FD5 /* Build configuration list for PBXNativeTarget "Knightfall" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0E838F8EA3252FB644474B3F /* Debug */,
+				01CF61F6E40B820861F0A3AF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		98B1E507CCDFE359B9A7091E /* Build configuration list for PBXNativeTarget "KnightfallUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A464B84C369B6931A9F53B36 /* Debug */,
+				C6D8D41CAB3D51BF2ACEC08A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A9E4A577C3C78C1FF23E83DA /* Build configuration list for PBXProject "Knightfall" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3D5C4DEEB52300517604D547 /* Debug */,
+				44A3380B2F1937CB12A0FB8E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B7955D9A8BA67271406B41B1 /* Build configuration list for PBXNativeTarget "KnightfallTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				48F33E9E20A2AAB421540ADD /* Debug */,
+				0E426B5D2BE1B878410AF930 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 9FE6674644AC6B5BFF3FFFC1 /* Project object */;
+}

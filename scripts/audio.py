@@ -3,6 +3,9 @@
 Use python3 scripts/audio.py [chess-pieces.mp3]. The optional file is the
 HQ preview of "chess pieces.wav" by simone_ds, CC0, freesound.org/s/366065/.
 The game and production build use only the checked-in WAV files.
+
+Use python3 scripts/audio.py steps to rebuild only the iPhone app's cues for
+correct moves. They need no recording or network access.
 """
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -14,6 +17,7 @@ import wave
 import numpy as np
 
 DEST = Path(__file__).resolve().parents[1] / "public/audio"
+STEPS = Path(__file__).resolve().parents[1] / "ios/Knightfall/Sounds"
 URL = "https://cdn.freesound.org/previews/366/366065_6040409-hq.mp3"
 DIGEST = "4ea4585c3a13884cca243660f1fc2796809a2b5f2f02a8921bf21d9bc0f0d187"
 RATE = 32000
@@ -29,14 +33,14 @@ def mix(track, at, sound):
     track[start:start + len(sound)] += sound[:len(track) - start]
 
 
-def write(name, signal):
+def write(name, signal, folder=DEST):
     # Fade to exact zero so multiple rapid taps don't produce boundary clicks.
     signal[:8] *= np.linspace(0, 1, 8)
     signal[-640:] *= np.linspace(1, 0, 640)
     peak = np.max(abs(signal))
     if not 0.02 < peak < 0.94:
         raise ValueError(f"Unexpected peak for {name}: {peak}")
-    with wave.open(str(DEST / f"{name}.wav"), "wb") as clip:
+    with wave.open(str(folder / f"{name}.wav"), "wb") as clip:
         clip.setparams((1, 2, RATE, 0, "NONE", "uncompressed"))
         clip.writeframes(np.rint(signal * 32767).astype("<i2").tobytes())
 
@@ -108,7 +112,20 @@ def cue(felt, name, length, notes, level, sustain):
     write(name, track)
 
 
+def steps():
+    # Each correct move in a line starts a step higher than the last.
+    STEPS.mkdir(exist_ok=True)
+    for index, (low, high) in enumerate([(62, 69), (66, 73), (69, 76)], 1):
+        track = np.zeros_like(clock(.46))
+        mix(track, 0, tine(low, .062) * .55)
+        mix(track, .058, tine(high, .078))
+        write(f"step{index}", track * .15 / np.max(abs(track)), STEPS)
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["steps"]:
+        steps()
+        sys.exit()
     DEST.mkdir(exist_ok=True)
     felt = board()
     cue(felt, "miss", .28, [(0, 57, .72), (.064, 52, 1)], .145, .043)
