@@ -16,11 +16,14 @@ struct GradeMark: View {
         ("Blunder", "A major loss of winning chances or a forced mate against you.")
     ]
 
-    private var mark: (icon: String, second: String?, color: Int) {
+    static func color(_ grade: String) -> Color { Color(hex: mark(grade).color) }
+
+    // The best move wears the icon's own gold and navy.
+    private static func mark(_ grade: String) -> (icon: String, second: String?, color: Int) {
         switch grade {
         case "Brilliant": ("exclamationmark", "exclamationmark", 0x00958a)
         case "Great": ("exclamationmark", nil, 0x2371d8)
-        case "Best": ("star.fill", nil, 0x509c32)
+        case "Best": ("star.fill", nil, 0xf0b63c)
         case "Excellent": ("checkmark", "checkmark", 0x25855c)
         case "Good": ("checkmark", nil, 0x527d94)
         case "Inaccuracy": ("questionmark", "exclamationmark", 0xcb830e)
@@ -33,18 +36,28 @@ struct GradeMark: View {
 
     var body: some View {
         let doubleCheck = grade == "Excellent"
+        let mark = Self.mark(grade)
+        let face = Color(hex: mark.color)
         HStack(spacing: doubleCheck ? -size * 0.26 : 0) {
             Image(systemName: mark.icon)
             if let second = mark.second {
                 Image(systemName: second)
-                    .shadow(color: doubleCheck ? Color(hex: mark.color) : .clear, radius: 0, x: -size * 0.055)
+                    .shadow(color: doubleCheck ? face : .clear, radius: 0, x: -size * 0.055)
             }
         }
         .font(.system(size: size * (doubleCheck ? 0.43 : mark.second == nil ? 0.55 : 0.5),
                       weight: .heavy))
-        .foregroundStyle(.white)
+        .foregroundStyle(grade == "Best" ? Theme.navy : .white)
         .frame(width: size, height: size)
-        .background(Color(hex: mark.color), in: Circle())
+        .background {
+            Circle().fill(face.gradient)
+                .overlay {
+                    Circle().strokeBorder(LinearGradient(colors: [.white.opacity(0.75), .black.opacity(0.18)],
+                                                         startPoint: .top, endPoint: .bottom), lineWidth: size * 0.055)
+                }
+                .padding(size * 0.03)
+                .background(.white, in: Circle())
+        }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(grade)
     }
@@ -69,12 +82,12 @@ enum StreakBadge: Int, CaseIterable, Identifiable {
 
     var color: Color {
         switch self {
-        case .ember: .orange
-        case .volt: .blue
-        case .orbit: .purple
-        case .crown: .mint
-        case .phoenix: .pink
-        case .prism: .indigo
+        case .ember: Color(hex: 0xe86f2c)
+        case .volt: Color(hex: 0x3f74d6)
+        case .orbit: Color(hex: 0x7b5cc4)
+        case .crown: Color(hex: 0xe3a52f)
+        case .phoenix: Color(hex: 0xd9485f)
+        case .prism: Color(hex: 0x1f8f8a)
         }
     }
 
@@ -91,18 +104,48 @@ enum StreakBadge: Int, CaseIterable, Identifiable {
     }
 }
 
+// A shield with the rook's battlements along the top.
+struct ShieldShape: Shape {
+    var inset: CGFloat = 0
+
+    func path(in frame: CGRect) -> Path {
+        let rect = frame.insetBy(dx: inset, dy: inset)
+        let w = rect.width, h = rect.height
+        func at(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: rect.minX + x * w, y: rect.minY + y * h) }
+        var path = Path()
+        path.move(to: at(0.08, 0.05))
+        for (x, y) in [(0.3, 0.05), (0.3, 0.19), (0.39, 0.19), (0.39, 0.05), (0.61, 0.05), (0.61, 0.19),
+                       (0.7, 0.19), (0.7, 0.05), (0.92, 0.05), (0.92, 0.55)] as [(CGFloat, CGFloat)] {
+            path.addLine(to: at(x, y))
+        }
+        path.addCurve(to: at(0.5, 0.98), control1: at(0.92, 0.79), control2: at(0.68, 0.91))
+        path.addCurve(to: at(0.08, 0.55), control1: at(0.32, 0.91), control2: at(0.08, 0.79))
+        path.closeSubpath()
+        return path
+    }
+}
+
 struct Medal: View {
     let badge: StreakBadge
     var size: CGFloat = 50
     var earned = true
 
     var body: some View {
-        Image(systemName: badge.symbol)
-            .font(.system(size: size * 0.46, weight: .semibold))
-            .foregroundStyle(.white)
+        let line = StrokeStyle(lineWidth: size * 0.07, lineJoin: .round)
+        let rim = earned ? Theme.gold : Color(uiColor: .systemGray3)
+        ZStack {
+            ShieldShape(inset: size * 0.035).stroke(rim, style: line)
+            ShieldShape(inset: size * 0.035).fill(rim)
+            ShieldShape(inset: size * 0.09)
+                .fill((earned ? badge.color : Color(uiColor: .systemGray2)).gradient)
+            Image(systemName: badge.symbol)
+                .font(.system(size: size * 0.38, weight: .bold))
+                .foregroundStyle(.white)
+                .shadow(color: .black.opacity(0.2), radius: 0, y: size * 0.02)
+                .offset(y: size * 0.05)
+        }
             .frame(width: size, height: size)
-            .background((earned ? badge.color : Color(uiColor: .systemGray3)).gradient, in: Circle())
-            .overlay { Circle().inset(by: size * 0.08).stroke(.white.opacity(0.52), lineWidth: 1) }
+            .accessibilityElement(children: .ignore)
             .accessibilityLabel(badge.name)
     }
 }
@@ -115,11 +158,7 @@ struct PuzzleAction: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.headline)
-                .frame(maxWidth: .infinity, minHeight: 28)
         }
-        .buttonStyle(.borderedProminent)
-        .buttonBorderShape(.capsule)
-        .controlSize(.large)
+        .buttonStyle(KeyStyle())
     }
 }

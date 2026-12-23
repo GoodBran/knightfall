@@ -305,8 +305,72 @@ final class KnightfallTests: XCTestCase {
         XCTAssertTrue(game.acts.isEmpty)
     }
 
+    func testBadgesLandWithThePieceAndCollect() async throws {
+        let file = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        let suite = UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer {
+            try? FileManager.default.removeItem(at: file)
+            defaults.removePersistentDomain(forName: suite)
+        }
+        let game = try Game(file: file, defaults: defaults)
+        game.prefs.audio = false
+        func wait(until ready: () -> Bool) async throws {
+            let deadline = ContinuousClock.now + .seconds(12)
+            while !ready() && ContinuousClock.now < deadline { try await Task.sleep(for: .milliseconds(5)) }
+            XCTAssertTrue(ready())
+        }
+        // The line is graded while the player thinks, without giving anything away.
+        try await wait { game.verdicts["g4f6 g7f6 d3h7"] != nil }
+        XCTAssertNil(game.verdict)
+        XCTAssertTrue(game.tokens.isEmpty)
+        game.move("g4f6")
+        try await wait { game.impact?.kind == .correct }
+        XCTAssertEqual(game.impact?.grade, game.verdicts["g4f6"]?.grade)
+        XCTAssertEqual(game.boardGrade, game.impact?.grade)
+        XCTAssertTrue(game.tray.isEmpty)
+        try await wait { game.canMove }
+        XCTAssertNil(game.boardGrade)
+        XCTAssertEqual(game.tray.map(\.square), ["f6"])
+        XCTAssertEqual(game.flying, game.tray.last)
+        try await wait { game.flying == nil }
+        game.move("d3h7")
+        try await wait { game.impact?.kind == .win }
+        XCTAssertEqual(game.impact?.grade, "Best")
+        XCTAssertEqual(game.tokens.map(\.square), ["f6", "h7"])
+        game.next()
+        XCTAssertTrue(game.tokens.isEmpty)
+    }
+
+    func testStreakHeatsTheWall() throws {
+        XCTAssertEqual([0, 4, 5, 9, 10, 24, 25, 300].map { StreakHeat(streak: $0) },
+                       [.cold, .cold, .warm, .warm, .hot, .hot, .blazing, .blazing])
+        let file = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        let suite = UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer {
+            try? FileManager.default.removeItem(at: file)
+            defaults.removePersistentDomain(forName: suite)
+        }
+        let game = try Game(file: file, defaults: defaults)
+        game.prefs.audio = false
+        XCTAssertEqual(game.heat, .cold)
+        var saved = try XCTUnwrap(JSONSerialization.jsonObject(with: game.core.export()) as? [String: Any])
+        var session = try XCTUnwrap(saved["session"] as? [String: Any])
+        for key in ["streak", "best", "clean", "solved", "attempts", "serial"] { session[key] = 10 }
+        saved["session"] = session
+        try game.restore(JSONSerialization.data(withJSONObject: saved))
+        XCTAssertEqual(game.heat, .hot)
+        game.review(id: game.round.id, number: 1)
+        XCTAssertEqual(game.heat, .cold)
+        game.resume()
+        XCTAssertEqual(game.heat, .hot)
+        game.next()
+        XCTAssertEqual(game.heat, .cold)
+    }
+
     func testMoveCuesAreBundled() {
-        for name in ["step1", "step2", "step3"] {
+        for name in ["step1", "step2", "step3", "collect1", "collect2", "collect3", "heat1", "heat2", "heat3"] {
             XCTAssertNotNil(Bundle.main.url(forResource: name, withExtension: "wav"))
         }
     }

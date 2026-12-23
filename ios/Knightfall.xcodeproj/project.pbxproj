@@ -7,19 +7,27 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		07C26163D3C0BA936208AF05 /* collect3.wav in Resources */ = {isa = PBXBuildFile; fileRef = 6536FE44AFFBA4EBE5EAE163 /* collect3.wav */; };
+		0A53ADAA235170D544DE6957 /* collect2.wav in Resources */ = {isa = PBXBuildFile; fileRef = E9991CBC7F8250A83B853646 /* collect2.wav */; };
 		0AF1283ABC71137E01869A53 /* puzzles.json in Resources */ = {isa = PBXBuildFile; fileRef = B4EC0421FE2472BF88E4317C /* puzzles.json */; };
+		0C2378E39E5400A3CAFF61FA /* collect1.wav in Resources */ = {isa = PBXBuildFile; fileRef = 24DAB45961C799CA438180A3 /* collect1.wav */; };
 		1F5CD29AC5916767DE06944A /* TransferView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52455C23C603A6BC010447E8 /* TransferView.swift */; };
 		2C6AC800FF5DEB8CACE4495E /* Stockfish.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FEAFD0BD88F63FC23F99021 /* Stockfish.swift */; };
 		33B5437479B82AB580613FEB /* KnightfallTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DCF811125608134D81D6B9A /* KnightfallTests.swift */; };
 		3AEF64D14280B07BE174BB9A /* Game.swift in Sources */ = {isa = PBXBuildFile; fileRef = 235FAD090DAA1C492F65FE0B /* Game.swift */; };
 		3C70B82271C9F36D77BAD5F6 /* audio in Resources */ = {isa = PBXBuildFile; fileRef = 4347F3B0CB93DD0D9D29914B /* audio */; };
+		44CFDAC8A0D84CDE4F86FC7F /* BadgeEffects.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69BAF1064F255854913E7D0A /* BadgeEffects.swift */; };
 		4671151A63C474CC02AA82D4 /* PlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 889180819121CA93E01B11AE /* PlayView.swift */; };
 		526A5C7A132B7C22B5797161 /* Effects.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F7958A2C036151E6F80D85 /* Effects.swift */; };
 		544BAF8EB0B41A0C7C41AE79 /* KnightfallApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 047EE6A812E9AF21C951C71B /* KnightfallApp.swift */; };
+		5C78ACCDC2F13E87F1F6ED18 /* Rook.swift in Sources */ = {isa = PBXBuildFile; fileRef = E94E945AC28C102AE1AB34BB /* Rook.swift */; };
+		5DAC96755A655CBD69CA03F1 /* heat2.wav in Resources */ = {isa = PBXBuildFile; fileRef = 6E1795E32DFC85730103BC61 /* heat2.wav */; };
 		5DBD721D59844E8A7E23834F /* step3.wav in Resources */ = {isa = PBXBuildFile; fileRef = D5E9D0F9BAF089B4AAAE2B49 /* step3.wav */; };
 		732E5B47B8F02FA178B4532C /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7100FF379B488287374B86A /* Components.swift */; };
+		737695F3B40BF50196A8D57E /* Heat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 694E3106D00B0A7B1C338D47 /* Heat.swift */; };
 		8D2F4033E98565DCB5407A72 /* AnalysisView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABE30057D97AAFF64C8504A3 /* AnalysisView.swift */; };
 		95B76B96BFDBB9DE7C715282 /* KnightfallUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE2B9CCCF4836B745E1C1517 /* KnightfallUITests.swift */; };
+		978BBB981AFC0DEF2AB0D9F0 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE2C916E603E10111B2003F3 /* Theme.swift */; };
 		A6EB729CFA0B5ABE5A6A4DE6 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E315E55F1F81BBA35AB8D2DC /* PrivacyInfo.xcprivacy */; };
 		BF644F4F0C788B63E49DBE8D /* Panels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 513D9D1D37784E8C4D6D9ADE /* Panels.swift */; };
 		BF70F6B91B7BFC7DBB75316F /* step1.wav in Resources */ = {isa = PBXBuildFile; fileRef = B87CE93FE32DB0B32081C611 /* step1.wav */; };
@@ -27,6 +35,8 @@
 		C50B476871BC0ED291525D5E /* step2.wav in Resources */ = {isa = PBXBuildFile; fileRef = BEA874CC2EB83977A64606CE /* step2.wav */; };
 		D8087193157EB04A6A28CA08 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2485DA2BEFEA0759B5C85AEE /* Assets.xcassets */; };
 		E197F022D9F482A4CDBB2A8F /* Board.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E20F380B0B50C03F6B1C09C /* Board.swift */; };
+		F44DF812AAB6646510ABAF4A /* heat1.wav in Resources */ = {isa = PBXBuildFile; fileRef = 310AB1A3F8C617CEDFEDD12F /* heat1.wav */; };
+		F6D1D98C0B8C9CBE513AE005 /* heat3.wav in Resources */ = {isa = PBXBuildFile; fileRef = 2F613D5F9207620B48EFA156 /* heat3.wav */; };
 		FA0EE5F82A4CCF80BD366754 /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = E17A0AF681988C4F62C80571 /* Preferences.swift */; };
 /* End PBXBuildFile section */
 
@@ -53,12 +63,19 @@
 		1D61278FEDB97CF252F966F8 /* Rook.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Rook.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		235FAD090DAA1C492F65FE0B /* Game.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Game.swift; sourceTree = "<group>"; };
 		2485DA2BEFEA0759B5C85AEE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		24DAB45961C799CA438180A3 /* collect1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = collect1.wav; sourceTree = "<group>"; };
+		2F613D5F9207620B48EFA156 /* heat3.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = heat3.wav; sourceTree = "<group>"; };
+		310AB1A3F8C617CEDFEDD12F /* heat1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = heat1.wav; sourceTree = "<group>"; };
 		3E20F380B0B50C03F6B1C09C /* Board.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Board.swift; sourceTree = "<group>"; };
 		420B3E768C32668E3A1E006B /* GameCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCore.swift; sourceTree = "<group>"; };
 		4347F3B0CB93DD0D9D29914B /* audio */ = {isa = PBXFileReference; lastKnownFileType = folder; name = audio; path = ../public/audio; sourceTree = SOURCE_ROOT; };
 		4FEAFD0BD88F63FC23F99021 /* Stockfish.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stockfish.swift; sourceTree = "<group>"; };
 		513D9D1D37784E8C4D6D9ADE /* Panels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Panels.swift; sourceTree = "<group>"; };
 		52455C23C603A6BC010447E8 /* TransferView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferView.swift; sourceTree = "<group>"; };
+		6536FE44AFFBA4EBE5EAE163 /* collect3.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = collect3.wav; sourceTree = "<group>"; };
+		694E3106D00B0A7B1C338D47 /* Heat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Heat.swift; sourceTree = "<group>"; };
+		69BAF1064F255854913E7D0A /* BadgeEffects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeEffects.swift; sourceTree = "<group>"; };
+		6E1795E32DFC85730103BC61 /* heat2.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = heat2.wav; sourceTree = "<group>"; };
 		77045BF55FD946BA10325A8C /* KnightfallUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = KnightfallUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		889180819121CA93E01B11AE /* PlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayView.swift; sourceTree = "<group>"; };
 		A1F7958A2C036151E6F80D85 /* Effects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Effects.swift; sourceTree = "<group>"; };
@@ -73,6 +90,9 @@
 		D7520BC20320F5C39BD5492B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		E17A0AF681988C4F62C80571 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
 		E315E55F1F81BBA35AB8D2DC /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		E94E945AC28C102AE1AB34BB /* Rook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Rook.swift; sourceTree = "<group>"; };
+		E9991CBC7F8250A83B853646 /* collect2.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = collect2.wav; sourceTree = "<group>"; };
+		FE2C916E603E10111B2003F3 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -90,18 +110,22 @@
 			children = (
 				ABE30057D97AAFF64C8504A3 /* AnalysisView.swift */,
 				2485DA2BEFEA0759B5C85AEE /* Assets.xcassets */,
+				69BAF1064F255854913E7D0A /* BadgeEffects.swift */,
 				3E20F380B0B50C03F6B1C09C /* Board.swift */,
 				D7100FF379B488287374B86A /* Components.swift */,
 				A1F7958A2C036151E6F80D85 /* Effects.swift */,
 				235FAD090DAA1C492F65FE0B /* Game.swift */,
 				420B3E768C32668E3A1E006B /* GameCore.swift */,
+				694E3106D00B0A7B1C338D47 /* Heat.swift */,
 				D7520BC20320F5C39BD5492B /* Info.plist */,
 				047EE6A812E9AF21C951C71B /* KnightfallApp.swift */,
 				513D9D1D37784E8C4D6D9ADE /* Panels.swift */,
 				889180819121CA93E01B11AE /* PlayView.swift */,
 				E17A0AF681988C4F62C80571 /* Preferences.swift */,
 				E315E55F1F81BBA35AB8D2DC /* PrivacyInfo.xcprivacy */,
+				E94E945AC28C102AE1AB34BB /* Rook.swift */,
 				4FEAFD0BD88F63FC23F99021 /* Stockfish.swift */,
+				FE2C916E603E10111B2003F3 /* Theme.swift */,
 				52455C23C603A6BC010447E8 /* TransferView.swift */,
 				73132C14C3504F2B290A02B0 /* Sounds */,
 			);
@@ -128,6 +152,12 @@
 		73132C14C3504F2B290A02B0 /* Sounds */ = {
 			isa = PBXGroup;
 			children = (
+				24DAB45961C799CA438180A3 /* collect1.wav */,
+				E9991CBC7F8250A83B853646 /* collect2.wav */,
+				6536FE44AFFBA4EBE5EAE163 /* collect3.wav */,
+				310AB1A3F8C617CEDFEDD12F /* heat1.wav */,
+				6E1795E32DFC85730103BC61 /* heat2.wav */,
+				2F613D5F9207620B48EFA156 /* heat3.wav */,
 				B87CE93FE32DB0B32081C611 /* step1.wav */,
 				BEA874CC2EB83977A64606CE /* step2.wav */,
 				D5E9D0F9BAF089B4AAAE2B49 /* step3.wav */,
@@ -232,15 +262,15 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					26E3CBC2D30A850439516829 = {
-						DevelopmentTeam = 35YN8YDCG3;
+						DevelopmentTeam = FZ2K2K5TEJ;
 						ProvisioningStyle = Automatic;
 					};
 					476B18162A639C44B6975677 = {
-						DevelopmentTeam = 35YN8YDCG3;
+						DevelopmentTeam = FZ2K2K5TEJ;
 						ProvisioningStyle = Automatic;
 					};
 					B90A3686DA44BBF93DE09F16 = {
-						DevelopmentTeam = 35YN8YDCG3;
+						DevelopmentTeam = FZ2K2K5TEJ;
 						ProvisioningStyle = Automatic;
 						TestTargetID = 26E3CBC2D30A850439516829;
 					};
@@ -275,6 +305,12 @@
 				D8087193157EB04A6A28CA08 /* Assets.xcassets in Resources */,
 				A6EB729CFA0B5ABE5A6A4DE6 /* PrivacyInfo.xcprivacy in Resources */,
 				3C70B82271C9F36D77BAD5F6 /* audio in Resources */,
+				0C2378E39E5400A3CAFF61FA /* collect1.wav in Resources */,
+				0A53ADAA235170D544DE6957 /* collect2.wav in Resources */,
+				07C26163D3C0BA936208AF05 /* collect3.wav in Resources */,
+				F44DF812AAB6646510ABAF4A /* heat1.wav in Resources */,
+				5DAC96755A655CBD69CA03F1 /* heat2.wav in Resources */,
+				F6D1D98C0B8C9CBE513AE005 /* heat3.wav in Resources */,
 				0AF1283ABC71137E01869A53 /* puzzles.json in Resources */,
 				BF70F6B91B7BFC7DBB75316F /* step1.wav in Resources */,
 				C50B476871BC0ED291525D5E /* step2.wav in Resources */,
@@ -312,16 +348,20 @@
 			buildActionMask = 2147483647;
 			files = (
 				8D2F4033E98565DCB5407A72 /* AnalysisView.swift in Sources */,
+				44CFDAC8A0D84CDE4F86FC7F /* BadgeEffects.swift in Sources */,
 				E197F022D9F482A4CDBB2A8F /* Board.swift in Sources */,
 				732E5B47B8F02FA178B4532C /* Components.swift in Sources */,
 				526A5C7A132B7C22B5797161 /* Effects.swift in Sources */,
 				3AEF64D14280B07BE174BB9A /* Game.swift in Sources */,
 				C3B1C9B41EA0205F0E2AE109 /* GameCore.swift in Sources */,
+				737695F3B40BF50196A8D57E /* Heat.swift in Sources */,
 				544BAF8EB0B41A0C7C41AE79 /* KnightfallApp.swift in Sources */,
 				BF644F4F0C788B63E49DBE8D /* Panels.swift in Sources */,
 				4671151A63C474CC02AA82D4 /* PlayView.swift in Sources */,
 				FA0EE5F82A4CCF80BD366754 /* Preferences.swift in Sources */,
+				5C78ACCDC2F13E87F1F6ED18 /* Rook.swift in Sources */,
 				2C6AC800FF5DEB8CACE4495E /* Stockfish.swift in Sources */,
+				978BBB981AFC0DEF2AB0D9F0 /* Theme.swift in Sources */,
 				1F5CD29AC5916767DE06944A /* TransferView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -362,13 +402,13 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 3;
 				INFOPLIST_FILE = Knightfall/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Rook;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.puzzle-games";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -403,13 +443,13 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 3;
 				INFOPLIST_FILE = Knightfall/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Rook;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.puzzle-games";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -460,7 +500,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = 35YN8YDCG3;
+				DEVELOPMENT_TEAM = FZ2K2K5TEJ;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -526,7 +566,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = 35YN8YDCG3;
+				DEVELOPMENT_TEAM = FZ2K2K5TEJ;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;

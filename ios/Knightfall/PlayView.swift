@@ -11,20 +11,30 @@ struct PlayHeader: View {
         // Closes on the solve that earns a badge, then starts toward the next one.
         let progress = game.unlockedBadge == nil ? next.map { Double(streak) / Double($0.rawValue) } ?? 1 : 1
         HStack(alignment: .center) {
-            Text("Puzzle \(game.round.number)")
-                .font(.largeTitle.bold())
-                .accessibilityAddTraits(.isHeader)
+            VStack(alignment: .leading, spacing: 0) {
+                Text("Puzzle \(game.round.number)")
+                    .font(.largeTitle.weight(.heavy))
+                    .accessibilityAddTraits(.isHeader)
+                if let next, !game.round.review {
+                    // The next badge is always in sight.
+                    Text("\(next.rawValue - streak) more to \(next.name)")
+                        .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.quiet)
+                        .contentTransition(reduceMotion ? .identity : .numericText(countsDown: true))
+                        .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: streak)
+                        .accessibilityHidden(true)
+                }
+            }
             Spacer(minLength: 8)
             if game.round.review {
-                Text("Practice").font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+                Text("Practice").font(.subheadline.weight(.medium)).foregroundStyle(Theme.quiet)
             } else {
                 Button {
                     game.panel = .streaks
                 } label: {
                     HStack(spacing: 7) {
                         let flame = Image(systemName: "flame.fill")
-                            .font(.system(size: 15, weight: .semibold))
-                            .foregroundStyle(streak > 0 ? Color.orange : .secondary)
+                            .font(.system(size: 15 + 1.5 * CGFloat(game.heat.rawValue), weight: .semibold))
+                            .foregroundStyle(streak > 0 ? AnyShapeStyle(game.heat.flame) : AnyShapeStyle(Theme.quiet))
                         ZStack {
                             if reduceMotion {
                                 flame
@@ -33,26 +43,27 @@ struct PlayHeader: View {
                             }
                             Circle().stroke(.quaternary, lineWidth: 3)
                             Circle().trim(from: 0, to: progress)
-                                .stroke(.orange, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                                .stroke(Theme.flame, style: StrokeStyle(lineWidth: 3, lineCap: .round))
                                 .rotationEffect(.degrees(-90))
                                 .opacity(streak > 0 ? 1 : 0)
-                                .animation(reduceMotion ? nil : .spring(duration: 0.6, bounce: 0.2), value: progress)
+                                .animation(reduceMotion ? nil : .spring(duration: 0.4, bounce: 0.3), value: progress)
                         }
                         .frame(width: 31, height: 31)
                         Text(streak.formatted())
                             .monospacedDigit()
                             .contentTransition(reduceMotion ? .identity : .numericText(value: Double(streak)))
-                            .animation(reduceMotion ? nil : .snappy(duration: 0.36), value: game.streakWinID)
+                            .animation(reduceMotion ? nil : .snappy(duration: 0.26), value: game.streakWinID)
                     }
                     .font(.title3.weight(.semibold))
                     .keyframeAnimator(initialValue: 0.0, trigger: game.streakWinID) { content, glow in
                         content.background {
-                            Capsule().fill(.orange.opacity(showGlow ? glow : 0))
+                            Capsule().fill(Theme.flame.opacity(showGlow ? glow : 0))
                                 .padding(.horizontal, -9).padding(.vertical, -6)
                         }
+                        .scaleEffect(showGlow ? 1 + glow : 1)
                     } keyframes: { _ in
-                        CubicKeyframe(0.16, duration: 0.15)
-                        CubicKeyframe(0, duration: 0.48)
+                        CubicKeyframe(0.24, duration: 0.11)
+                        SpringKeyframe(0, duration: 0.4, spring: .init(duration: 0.28, bounce: 0.35))
                     }
                     .frame(minWidth: 44, minHeight: 44, alignment: .trailing)
                     .contentShape(Rectangle())
@@ -66,6 +77,8 @@ struct PlayHeader: View {
         }
         .lineLimit(1).minimumScaleFactor(0.65)
         .padding(.horizontal, 2)
+        // Leave the flames room to burn.
+        .padding(.bottom, 24)
     }
 }
 
@@ -162,17 +175,23 @@ struct PlayFooter: View {
 
     @ViewBuilder private var statusIcon: some View {
         if let milestone {
-            Medal(badge: milestone, size: 42)
-        } else if revealed {
-            Image(systemName: "checklist").foregroundStyle(.secondary)
-        } else if game.complete {
-            Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
-        } else if showMistake {
-            Image(systemName: "arrow.counterclockwise.circle.fill").foregroundStyle(.orange)
+            Medal(badge: milestone, size: 50)
         } else {
-            Image(game.state.side + "p").resizable().frame(width: 38, height: 38)
-                .background(.quaternary, in: Circle())
+            RookBird(mood: mood, size: 50, beat: beat)
         }
+    }
+
+    private var mood: RookBird.Mood {
+        if revealed || game.phase == .revealing { return .resting }
+        if showMistake { return .sorry }
+        if game.complete || (game.phase == .replying && game.travel == nil) { return .happy }
+        return .calm
+    }
+
+    // Replies land quietly. Only the player's own moves get a reaction.
+    private var beat: Int {
+        guard let impact = game.impact, impact.kind != .quiet else { return 0 }
+        return impact.id
     }
 
     private func status(_ frame: RewardFrame) -> some View {
@@ -180,8 +199,7 @@ struct PlayFooter: View {
         let motion = winning && !reduceMotion ? frame : RewardFrame()
         return HStack(spacing: 11) {
             statusIcon
-                .font(.system(size: 36))
-                .frame(width: 42, height: 42)
+                .frame(width: 50, height: 50)
                 .overlay {
                     if let milestone, motion.progress > 0 && motion.progress < 1 {
                         MedalHighlight(color: milestone.color, progress: motion.progress,
@@ -191,17 +209,16 @@ struct PlayFooter: View {
                 .scaleEffect(motion.scale)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
-                Text(title).font(.title2.bold()).lineLimit(1).minimumScaleFactor(0.7)
-                    .contentTransition(reduceMotion ? .identity : .opacity)
-                    .animation(reduceMotion ? nil : .easeOut(duration: 0.16), value: title)
-                if let detail {
+                Text(title).font(.title2.weight(.heavy)).lineLimit(1).minimumScaleFactor(0.7)
+                if detail != nil || !game.tokens.isEmpty {
                     HStack(spacing: 5) {
-                        Text(detail)
+                        if !game.tokens.isEmpty { BadgeTray(tokens: game.tokens, flying: game.flying) }
+                        Text(detail ?? " ")
                         if game.playGrade != nil || milestone != nil {
                             Image(systemName: "chevron.forward").font(.caption2.bold())
                         }
                     }
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.quiet)
                     .font(.subheadline)
                     .lineLimit(2)
                 }
@@ -226,13 +243,13 @@ struct PlayFooter: View {
                     }
                 } keyframes: { _ in
                     KeyframeTrack(\.scale) {
-                        MoveKeyframe(0.45)
-                        CubicKeyframe(game.unlockedBadge == nil ? 1.16 : 1.24, duration: 0.19)
+                        MoveKeyframe(0.7)
+                        CubicKeyframe(game.unlockedBadge == nil ? 1.1 : 1.26, duration: 0.13)
                         SpringKeyframe(1, duration: 0.4, spring: .init(duration: 0.32, bounce: 0.4))
                     }
                     KeyframeTrack(\.progress) {
                         MoveKeyframe(0)
-                        LinearKeyframe(1, duration: 0.88)
+                        LinearKeyframe(1, duration: 0.7)
                     }
                 }
                 Spacer(minLength: 6)
@@ -253,7 +270,7 @@ struct PlayFooter: View {
                     } label: {
                         Text("Skip").frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
                     }
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.quiet)
                     .disabled(game.busy)
                     .confirmationDialog("Skipping ends your streak of \(game.state.streak).",
                                         isPresented: $confirmingSkip, titleVisibility: .visible) {
@@ -276,12 +293,8 @@ struct PlayFooter: View {
                     Button(action: game.hint) {
                         Label(["Hint", "Show Move", "Show Solution"][game.round.hint],
                               systemImage: game.round.hint == 2 ? "checklist" : "lightbulb")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity, minHeight: 28)
                     }
-                    .buttonStyle(.bordered)
-                    .buttonBorderShape(.capsule)
-                    .controlSize(.large)
+                    .buttonStyle(KeyStyle(primary: false))
                 }
                 Button(action: game.analyze) {
                     Text("Analyze").font(.body.weight(.medium))
@@ -290,7 +303,7 @@ struct PlayFooter: View {
                 }
             }
             .disabled(game.busy)
-            .animation(reduceMotion ? nil : .spring(duration: 0.32, bounce: 0.3), value: game.complete)
+            .animation(reduceMotion ? nil : .spring(duration: 0.24, bounce: 0.4), value: game.complete)
         }
         .padding(.bottom, 7)
     }

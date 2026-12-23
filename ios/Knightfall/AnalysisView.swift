@@ -19,7 +19,7 @@ struct AnalysisHeader: View {
                 HStack {
                     Text("Puzzle \(game.round.number)").font(.headline)
                     Spacer()
-                    Text("After \(game.state.setup)").foregroundStyle(.secondary)
+                    Text("After \(game.state.setup)").foregroundStyle(Theme.quiet)
                 }
                 .frame(height: 44)
             } else {
@@ -27,7 +27,7 @@ struct AnalysisHeader: View {
             }
             Spacer(minLength: 0)
             HStack {
-                Text(status).font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+                Text(status).font(.subheadline.weight(.medium)).foregroundStyle(Theme.quiet)
                 Spacer(minLength: 3)
                 if let report = game.report {
                     Text(report.value).font(.headline.monospacedDigit())
@@ -41,19 +41,18 @@ struct AnalysisHeader: View {
             .padding(.bottom, 5)
             GeometryReader { geo in
                 let fraction = 1 / (1 + exp(-Double(game.report?.cp ?? 0) / 280))
-                Color.black
+                Theme.navy
                     .overlay(alignment: .leading) {
-                        Color.white.frame(width: geo.size.width * fraction)
+                        Color(hex: 0xfffaec).frame(width: geo.size.width * fraction)
                     }
-                    .overlay { Rectangle().fill(.gray).frame(width: 1) }
                     .clipShape(Capsule())
-                    .overlay(Capsule().strokeBorder(.gray.opacity(0.55), lineWidth: 0.65))
+                    .overlay(Capsule().strokeBorder(Color(day: 0x22355a, night: 0x7583ab), lineWidth: 1.5))
                     .animation(reduceMotion ? nil : .easeInOut(duration: 0.23), value: fraction)
             }
-            .frame(height: 7)
+            .frame(height: 10)
             .accessibilityHidden(true)
         }
-        .padding(.bottom, 12)
+        .padding(.bottom, 17)
     }
 
     private var history: some View {
@@ -67,7 +66,13 @@ struct AnalysisHeader: View {
                 }
             }
             .scrollIndicators(.hidden)
-            .frame(height: 44)
+            // Moves run to the edges of the screen, and the first one lines up with the text below.
+            .contentMargins(.horizontal, 6, for: .scrollContent)
+            .frame(height: 43)
+            // A list that touches the navigation bar tints its buttons.
+            .padding(.top, 1)
+            .padding(.horizontal, -18)
+            .withoutTopEdgeEffect()
             .onChange(of: line.cursor, initial: true) {
                 scroll.scrollTo(line.cursor, anchor: .center)
             }
@@ -83,10 +88,10 @@ struct AnalysisHeader: View {
                 if let grade = game.verdicts[key]?.grade { GradeMark(grade: grade, size: 17) }
             }
             .font(.subheadline.weight(selected ? .semibold : .medium))
-            .foregroundStyle(selected ? Color.primary : .secondary)
+            .foregroundStyle(selected ? Theme.text : Theme.quiet)
             .padding(.horizontal, 12)
             .frame(minHeight: 34)
-            .background(selected ? Color(uiColor: .secondarySystemFill) : .clear, in: Capsule())
+            .background(selected ? Color(day: 0xfffcf4, night: 0x3a4c78) : .clear, in: Capsule())
             .frame(minHeight: 44)
             .contentShape(Rectangle())
         }
@@ -112,7 +117,7 @@ struct AnalysisFooter: View {
                             Text("\(verdict.san) · \(verdict.grade)").font(.headline)
                             Image(systemName: "chevron.forward").font(.caption2.bold()).foregroundStyle(.tertiary)
                             Spacer(minLength: 0)
-                            Text("\(verdict.before) → \(verdict.after)").font(.caption).foregroundStyle(.secondary)
+                            Text("\(verdict.before) → \(verdict.after)").font(.caption).foregroundStyle(Theme.quiet)
                         }
                         .lineLimit(1).minimumScaleFactor(0.75)
                         .frame(minHeight: 44)
@@ -120,7 +125,7 @@ struct AnalysisFooter: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityHint("Shows move grades")
-                    Text(verdict.reason).font(.subheadline).foregroundStyle(.secondary)
+                    Text(verdict.reason).font(.subheadline).foregroundStyle(Theme.quiet)
                         .fixedSize(horizontal: false, vertical: true)
                 } else {
                     Text(game.position.turn == "w" ? "White to move" : "Black to move")
@@ -128,7 +133,7 @@ struct AnalysisFooter: View {
                     Text(game.prefs.autoReply
                          ? "Stockfish will reply as " + (game.position.turn == "w" ? "Black." : "White.")
                          : "Play either side to explore this position.")
-                        .font(.subheadline).foregroundStyle(.secondary)
+                        .font(.subheadline).foregroundStyle(Theme.quiet)
                 }
                 if game.original != nil || game.verdict?.tryMove != nil {
                     HStack(spacing: 24) {
@@ -155,7 +160,7 @@ struct AnalysisFooter: View {
             if game.position.terminal == nil && !game.engineFailed {
                 Divider()
                 HStack(spacing: 12) {
-                    Text("Best line").foregroundStyle(.secondary).fixedSize()
+                    Text("Best line").foregroundStyle(Theme.quiet).fixedSize()
                     if let result = game.report, !result.pv.isEmpty {
                         Button { game.followBestLine() } label: {
                             HStack {

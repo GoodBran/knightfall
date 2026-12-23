@@ -5,7 +5,7 @@ HQ preview of "chess pieces.wav" by simone_ds, CC0, freesound.org/s/366065/.
 The game and production build use only the checked-in WAV files.
 
 Use python3 scripts/audio.py steps to rebuild only the iPhone app's cues for
-correct moves. They need no recording or network access.
+correct moves, collected badges and streak fire. They need no recording or network access.
 """
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -120,6 +120,27 @@ def steps():
         mix(track, 0, tine(low, .062) * .55)
         mix(track, .058, tine(high, .078))
         write(f"step{index}", track * .15 / np.max(abs(track)), STEPS)
+    # A badge drops into the tray with a small bright tap. Each one is a step higher.
+    for index, note in enumerate((81, 85, 88), 1):
+        track = np.zeros_like(clock(.26))
+        mix(track, 0, tine(note - 12, .018) * .5)
+        mix(track, .012, tine(note, .038))
+        write(f"collect{index}", track * .11 / np.max(abs(track)), STEPS)
+    # Fire for long streaks. Each level breathes longer, crackles more and adds a high chime.
+    air = np.random.default_rng(25)
+    for level, (length, notes) in enumerate([(.55, (74,)), (.75, (74, 78)), (1.0, (74, 78, 81))], 1):
+        t = clock(length)
+        spectrum = np.fft.rfft(air.normal(size=len(t)))
+        hz = np.fft.rfftfreq(len(t), 1 / RATE)
+        whoosh = np.fft.irfft(spectrum / (1 + (hz / 520) ** 2) * (hz > 110), len(t))
+        whoosh *= (1 - np.exp(-t / .05)) * np.exp(-t / (length * .24))
+        track = whoosh / np.max(abs(whoosh))
+        for at in air.uniform(.05, length * .7, 5 * level):
+            snap = air.normal(size=round(.006 * RATE)) * np.exp(-clock(.006) / .0012)
+            mix(track, at, snap * air.uniform(.1, .28))
+        for step, note in enumerate(notes):
+            mix(track, .05 + .07 * step, tine(note, .07) * .3)
+        write(f"heat{level}", track * (.12 + .04 * level) / np.max(abs(track)), STEPS)
 
 
 if __name__ == "__main__":

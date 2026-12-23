@@ -27,38 +27,42 @@ struct TransferView: View {
 
     var body: some View {
         Form {
-            if let (data, preview) = pending {
-                Section("From the file") {
-                    LabeledContent("Puzzle", value: preview.number.formatted())
-                    LabeledContent("Solved", value: preview.solved.formatted())
-                    LabeledContent("Best streak", value: preview.best.formatted())
-                }
-                Section {
-                    Text("This replaces the progress on this iPhone. Your settings stay the same.")
-                    Button("Replace progress", role: .destructive) {
-                        do { try game.restore(data) }
-                        catch { self.error = "Couldn’t save progress. Check the available storage on this iPhone." }
+            Group {
+                if let (data, preview) = pending {
+                    Section("From the file") {
+                        LabeledContent("Puzzle", value: preview.number.formatted())
+                        LabeledContent("Solved", value: preview.solved.formatted())
+                        LabeledContent("Best streak", value: preview.best.formatted())
                     }
-                    Button("Cancel") { pending = nil; error = nil }
-                }
-            } else {
-                Section {
-                    Button {
-                        do {
-                            document = try ProgressDocument(game.core.export())
-                            exporting = true
-                            error = nil
-                        } catch { self.error = "Couldn’t prepare the file." }
-                    } label: { Label("Save progress file", systemImage: "square.and.arrow.up") }
-                    Button { importing = true } label: {
-                        Label("Load progress file", systemImage: "square.and.arrow.down")
+                    Section {
+                        Text("This replaces the progress on this iPhone. Your settings stay the same.")
+                        Button("Replace progress", role: .destructive) {
+                            do { try game.restore(data) }
+                            catch { self.error = "Couldn’t save progress. Check the available storage on this iPhone." }
+                        }
+                        Button("Cancel") { pending = nil; error = nil }
                     }
-                } footer: {
-                    Text("Save your puzzle, history and statistics to Files. You can load this file on another iPhone or in the web game under More → Settings → Transfer progress.")
+                } else {
+                    Section {
+                        Button {
+                            do {
+                                document = try ProgressDocument(game.core.export())
+                                exporting = true
+                                error = nil
+                            } catch { self.error = "Couldn’t prepare the file." }
+                        } label: { Label("Save progress file", systemImage: "square.and.arrow.up") }
+                        Button { importing = true } label: {
+                            Label("Load progress file", systemImage: "square.and.arrow.down")
+                        }
+                    } footer: {
+                        Text("Save your puzzle, history and statistics to Files. You can load this file on another iPhone or in the web game under More → Settings → Transfer progress.")
+                    }
                 }
+                if let error { Text(error).foregroundStyle(.red) }
             }
-            if let error { Text(error).foregroundStyle(.red) }
+            .listRowBackground(Theme.card)
         }
+        .onField()
         .navigationTitle("Transfer progress")
         .navigationBarTitleDisplayMode(.inline)
         .fileExporter(isPresented: $exporting, document: document, contentType: .json,

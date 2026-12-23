@@ -1,13 +1,7 @@
 import SwiftUI
 
-extension Color {
-    init(hex: Int) {
-        self.init(red: Double((hex >> 16) & 255) / 255, green: Double((hex >> 8) & 255) / 255, blue: Double(hex & 255) / 255)
-    }
-}
-
-// Cool squares sit behind the black and white pieces. Gold marks the last move and
-// mint the selection, each with a light and a dark tone so the checkering stays visible.
+// Cream and slate navy sit behind the black and white pieces. Gold marks the last move and
+// sky the selection, each with a light and a dark tone so the checkering stays visible.
 struct BoardPalette {
     typealias Pair = (light: Color, dark: Color)
     let plain, last, selected, hint, wrong: Pair
@@ -15,12 +9,12 @@ struct BoardPalette {
 
     init(night: Bool) {
         func pair(_ light: Int, _ dark: Int) -> Pair { (Color(hex: light), Color(hex: dark)) }
-        plain = night ? pair(0xc5cfde, 0x4a688f) : pair(0xe6ebf2, 0x6485b0)
-        last = night ? pair(0xe8cc7d, 0xcda145) : pair(0xfae196, 0xecc05a)
-        selected = night ? pair(0x93d0c0, 0x4ba691) : pair(0xa9e4d3, 0x62bfa9)
-        hint = night ? pair(0xf0bd78, 0xdb9440) : pair(0xffcf8f, 0xf2a94f)
-        wrong = night ? pair(0xe39a93, 0xc4635c) : pair(0xf5b1aa, 0xdd7a72)
-        ink = night ? pair(0x35506f, 0xd3dcea) : pair(0x47658c, 0xf1f5fa)
+        plain = night ? pair(0xd8d0bd, 0x50658f) : pair(0xf8efdb, 0x6a80ad)
+        last = night ? pair(0xeccb74, 0xcf9f3c) : pair(0xfbdc85, 0xeab64a)
+        selected = night ? pair(0x9fd0ee, 0x58a4d6) : pair(0xaee0f8, 0x6cbbea)
+        hint = night ? pair(0xf3b06a, 0xdd8434) : pair(0xffc182, 0xf59a43)
+        wrong = night ? pair(0xe79a8c, 0xc85f52) : pair(0xf7b0a2, 0xe0766a)
+        ink = night ? pair(0x394c73, 0xe6dfce) : pair(0x4c6290, 0xfbf4e4)
     }
 
     static func tone(_ pair: Pair, dark: Bool) -> Color { dark ? pair.dark : pair.light }
@@ -123,21 +117,18 @@ struct Board: View {
                     if !reduceMotion, let impact = game.impact, impact.kind == .win {
                         Expiring(after: WinWave.length) {
                             WinWave(origin: impact.square, whiteBelow: game.whiteBelow,
-                                    color: impact.badge?.color ?? Color(hex: 0x58dba4))
+                                    color: impact.heat.wave,
+                                    echo: impact.heat == .blazing ? StreakHeat.hot.wave : nil)
                         }
                         .id(impact.id)
                     }
                 }
                 .frame(width: size, height: size)
                 .clipShape(shape)
-                .overlay { shape.strokeBorder(.black.opacity(0.1), lineWidth: 0.75).allowsHitTesting(false) }
-                .background { shape.fill(palette.plain.dark).shadow(color: .black.opacity(0.16), radius: 9, y: 4) }
                 .accessibilityElement(children: .contain)
                 .accessibilityHidden(!promotions.isEmpty)
                 if !reduceMotion, let impact = game.impact, impact.kind != .quiet {
-                    LandingRing(color: impact.kind == .wrong ? Color(hex: 0xe5484d) :
-                                    impact.kind == .correct ? Color(hex: 0x3ecf97) : Color(hex: 0xffd45e),
-                                tile: layout.tile)
+                    LandingRing(color: impact.kind == .wrong ? Theme.coral : impact.heat.wave, tile: layout.tile)
                         .position(layout.center(impact.square))
                         .id(impact.id)
                 }
@@ -151,35 +142,49 @@ struct Board: View {
                 piecesLayer(layout, dragging: lifted ? source : nil)
                 if game.travel == nil, let arrow = game.arrow, arrow.count >= 4 {
                     arrowShape(arrow, layout: layout)
-                        .fill(Color(hex: 0x12805c).opacity(0.88))
-                        .shadow(color: .black.opacity(0.28), radius: 1.4, y: 1)
+                        .fill(Color(hex: 0xf0a92c).opacity(0.94))
+                        .shadow(color: Theme.navy.opacity(0.6), radius: 1.2)
                         .accessibilityHidden(true)
                         .transition(.opacity.animation(.easeOut(duration: 0.16)))
                         .zIndex(3)
                 }
-                if !reduceMotion, let impact = game.impact, impact.kind == .win, impact.clean {
+                if !reduceMotion, let impact = game.impact, impact.clean || (impact.kind == .correct && impact.heat > .cold) {
                     Expiring(after: Sparks.length) {
                         Sparks(center: layout.center(impact.square), tile: layout.tile,
-                               color: impact.badge?.color ?? Color(hex: 0x58dba4), count: impact.unlocked ? 34 : 18)
+                               color: impact.heat > .cold ? impact.heat.glow : impact.badge?.color ?? Theme.flame,
+                               count: impact.clean ? (impact.unlocked ? 40 : 22) + 9 * impact.heat.rawValue : 6 * impact.heat.rawValue)
                     }
                     .id(impact.id)
                     .zIndex(4)
                 }
+                let markSize = layout.tile * 0.54
+                if let token = game.flying {
+                    Color.clear.frame(width: markSize, height: markSize)
+                        .anchorPreference(key: FlightEnds.self, value: .bounds) { FlightEnds.Ends(from: $0) }
+                        .position(corner(of: token.square, layout: layout))
+                        .allowsHitTesting(false)
+                }
+                if !reduceMotion, let impact = game.impact, let grade = impact.grade, game.line == nil, !impact.unlocked {
+                    let p = layout.center(impact.square)
+                    let room = layout.tile * 1.1
+                    Expiring(after: GradeCallout.length) { GradeCallout(grade: grade, tile: layout.tile) }
+                        .position(x: min(size - room, max(room, p.x)), y: p.y - layout.tile * 0.92)
+                        .allowsHitTesting(false)
+                        .id(impact.id)
+                        .zIndex(6)
+                }
                 if let to = game.position.last?.to {
-                    let p = layout.center(to)
-                    let markSize = layout.tile * 0.46
                     ZStack {
                         if let grade = game.boardGrade {
-                            GradeMark(grade: grade, size: markSize)
-                                .shadow(color: .black.opacity(0.25), radius: 1.5, y: 1)
+                            GradeStamp(grade: grade, size: markSize)
+                                .shadow(color: .black.opacity(0.3), radius: 2, y: 1.5)
                                 .accessibilityIdentifier("boardGrade")
-                                .transition(.asymmetric(insertion: .scale(scale: 0.2).combined(with: .opacity),
-                                                        removal: .identity))
+                                .transition(.identity)
+                                .id(grade)
                         }
                     }
                     .frame(width: markSize, height: markSize)
-                    .animation(reduceMotion ? nil : .spring(duration: 0.34, bounce: 0.46), value: game.boardGrade)
-                    .position(x: min(size - 12, p.x + layout.tile * 0.35), y: max(12, p.y - layout.tile * 0.36))
+                    .position(corner(of: to, layout: layout))
                     .allowsHitTesting(false)
                     .zIndex(5)
                 }
@@ -211,12 +216,19 @@ struct Board: View {
         .onAppear { shown = true }
     }
 
+    // Badges sit on the top right corner of a piece, just inside the wall.
+    private func corner(of square: String, layout: BoardLayout) -> CGPoint {
+        let center = layout.center(square), edge = layout.tile * 0.24
+        return CGPoint(x: min(layout.tile * 8 - edge, center.x + layout.tile * 0.36),
+                       y: max(edge, center.y - layout.tile * 0.36))
+    }
+
     private func piecesLayer(_ layout: BoardLayout, dragging: String?) -> some View {
         let travel = game.travel
         let flight = travel.map {
             $0.dropped ? Animation.easeOut(duration: $0.duration) : .timingCurve(BoardMove.glide, duration: $0.duration)
         }
-        let releasing = !reduceMotion && dragging == nil ? Animation.easeOut(duration: 0.13) : nil
+        let releasing = !reduceMotion && dragging == nil ? Animation.easeOut(duration: 0.1) : nil
         let mated = game.position.terminal == "Checkmate" && travel == nil
         return ZStack(alignment: .topLeading) {
             ForEach(game.position.pieces) { piece in
@@ -232,7 +244,7 @@ struct Board: View {
                           raised: selected == piece.square,
                           fallen: mated && piece.checked,
                           shown: shown || reduceMotion,
-                          entrance: center.y / layout.tile * 0.018,
+                          entrance: center.y / layout.tile * 0.011,
                           act: game.acts[piece.id] ?? Act(),
                           reduceMotion: reduceMotion)
                     .animation(releasing, value: held)
@@ -268,12 +280,12 @@ struct Board: View {
         let move = game.position.last
         let hint = game.tip?.from == sq
         let wrong = game.phase == .wrong && game.travel == nil && move?.to == sq
-        let checked = game.travel == nil && piece?.checked == true
+        let checked = game.travel == nil && game.phase != .opening && piece?.checked == true
         let plain = !(selected || (hover && target) || hint || wrong || move?.from == sq || move?.to == sq)
         let pair = selected || (hover && target) ? palette.selected : hint ? palette.hint : wrong ? palette.wrong :
             move?.from == sq || move?.to == sq ? palette.last : palette.plain
         let tile = layout.tile
-        let quick = reduceMotion ? nil : Animation.easeOut(duration: 0.13)
+        let quick = reduceMotion ? nil : Animation.easeOut(duration: 0.09)
         return ZStack {
             Rectangle().fill(BoardPalette.tone(pair, dark: dark)).padding(-0.25)
                 .animation(quick, value: "\(selected)\(hint)\(wrong)\(move?.uci ?? "")")
@@ -385,13 +397,13 @@ private struct PieceView: View, Animatable {
         let height = height
         let settle: CGFloat = act.kind == .hop ? 0 : 1
         let shake: CGFloat = act.kind == .shake ? tile * 0.085 : 0
-        let hop: CGFloat = act.kind == .hop ? tile * 0.17 : 0
+        let hop: CGFloat = act.kind == .hop ? tile * 0.24 : 0
         Image(image)
             .resizable()
             .frame(width: tile, height: tile)
             .rotationEffect(.degrees(fallen ? -90 : 0))
             .offset(y: fallen ? tile * 0.1 : 0)
-            .animation(reduceMotion ? nil : .spring(duration: 0.55, bounce: 0.42).delay(0.1), value: fallen)
+            .animation(reduceMotion ? nil : .spring(duration: 0.42, bounce: 0.46).delay(0.06), value: fallen)
             .shadow(color: .black.opacity(held ? 0.3 : 0.16 + 0.1 * height),
                     radius: held ? 7 : 0.8 + 4 * height, y: held ? 9 : 1 + 6 * height)
             .scaleEffect(held && !reduceMotion ? 1.36 : raised && !reduceMotion ? 1.08 : 1 + 0.13 * height)
@@ -401,8 +413,8 @@ private struct PieceView: View, Animatable {
                 content.scaleEffect(pose.scale).offset(x: pose.x, y: pose.y)
             } keyframes: { _ in
                 KeyframeTrack(\.scale) {
-                    CubicKeyframe(1 - 0.075 * settle, duration: 0.055)
-                    SpringKeyframe(1, duration: 0.26, spring: .init(duration: 0.22, bounce: 0.4))
+                    CubicKeyframe(1 - 0.11 * settle, duration: 0.045)
+                    SpringKeyframe(1, duration: 0.24, spring: .init(duration: 0.18, bounce: 0.5))
                 }
                 KeyframeTrack(\.x) {
                     CubicKeyframe(shake, duration: 0.05)
@@ -413,15 +425,15 @@ private struct PieceView: View, Animatable {
                 }
                 KeyframeTrack(\.y) {
                     LinearKeyframe(0, duration: max(0.001, act.delay))
-                    CubicKeyframe(-hop, duration: 0.13)
-                    CubicKeyframe(0, duration: 0.14)
+                    CubicKeyframe(-hop, duration: 0.1)
+                    CubicKeyframe(0, duration: 0.11)
                     CubicKeyframe(-hop * 0.2, duration: 0.07)
                     CubicKeyframe(0, duration: 0.07)
                 }
             }
             .scaleEffect(shown ? 1 : 0.72)
             .opacity(shown ? 1 : 0)
-            .animation(reduceMotion ? nil : .spring(duration: 0.28, bounce: 0.2).delay(entrance), value: shown)
+            .animation(reduceMotion ? nil : .spring(duration: 0.22, bounce: 0.28).delay(entrance), value: shown)
             .position(center)
     }
 }
@@ -447,21 +459,6 @@ private struct CapturedPiece: View {
                 withAnimation(.easeOut(duration: max(0.07, travel.arrival - contact)).delay(contact)) {
                     taken = true
                 }
-            }
-    }
-}
-
-// Remove a frame-by-frame effect once it has played.
-private struct Expiring<Content: View>: View {
-    let after: Double
-    @ViewBuilder let content: Content
-    @State private var done = false
-
-    var body: some View {
-        ZStack { if !done { content } }
-            .task {
-                do { try await Task.sleep(for: .seconds(after)) } catch { return }
-                done = true
             }
     }
 }

@@ -21,6 +21,9 @@ struct GamePanel: View {
                 }
             }
         }
+        .fontDesign(.rounded)
+        .foregroundStyle(Theme.text)
+        .tint(Theme.accent)
         .presentationDragIndicator(.visible)
         .presentationDetents(panel == .streaks || panel == .grades ? [.height(548), .large] : [.large])
     }
@@ -40,16 +43,18 @@ private struct HistoryView: View {
                     }
                     .padding(.vertical, 8)
                 }
+                .listRowBackground(Theme.card)
             }
-            Section { PuzzleRows(game: game) }
+            Section { PuzzleRows(game: game) }.listRowBackground(Theme.card)
         }
+        .onField()
         .navigationTitle("History")
     }
 
     private func stat(_ name: String, _ value: Int) -> some View {
         VStack(spacing: 4) {
             Text(value.formatted()).font(.title2.bold()).lineLimit(1).minimumScaleFactor(0.6)
-            Text(name).font(.caption).foregroundStyle(.secondary)
+            Text(name).font(.caption).foregroundStyle(Theme.quiet)
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
@@ -61,24 +66,28 @@ private struct SettingsView: View {
 
     var body: some View {
         Form {
-            Section {
-                Toggle("Sound Effects", isOn: $game.prefs.audio)
-                Toggle("Haptics", isOn: $game.prefs.haptics)
-            }
-            Section {
-                Toggle("Board Coordinates", isOn: $game.prefs.coordinates)
-                Toggle("Show Legal Moves", isOn: $game.prefs.dots)
-                Toggle("Auto-Advance", isOn: $game.prefs.autoNext)
-            }
-            Section {
-                NavigationLink { TransferView(game: game) } label: {
-                    Label("Transfer Progress", systemImage: "arrow.left.arrow.right")
+            Group {
+                Section {
+                    Toggle("Sound Effects", isOn: $game.prefs.audio)
+                    Toggle("Haptics", isOn: $game.prefs.haptics)
                 }
-                NavigationLink { AboutView() } label: {
-                    Label("How to Play & Credits", systemImage: "info.circle")
+                Section {
+                    Toggle("Board Coordinates", isOn: $game.prefs.coordinates)
+                    Toggle("Show Legal Moves", isOn: $game.prefs.dots)
+                    Toggle("Auto-Advance", isOn: $game.prefs.autoNext)
+                }
+                Section {
+                    NavigationLink { TransferView(game: game) } label: {
+                        Label("Transfer Progress", systemImage: "arrow.left.arrow.right")
+                    }
+                    NavigationLink { AboutView() } label: {
+                        Label("How to Play & Credits", systemImage: "info.circle")
+                    }
                 }
             }
+            .listRowBackground(Theme.card)
         }
+        .onField()
         .navigationTitle("Settings")
     }
 }
@@ -112,7 +121,7 @@ private struct Badges: View {
             .padding(.horizontal, 18)
             .padding(.vertical, 12)
         }
-        .background(Color(uiColor: .systemGroupedBackground))
+        .background(Theme.field.ignoresSafeArea())
         .navigationTitle("Badges")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -127,9 +136,9 @@ private struct Badges: View {
         return VStack(spacing: 20) {
             HStack {
                 Label("\(game.state.streak) in a row", systemImage: "flame.fill")
-                    .foregroundStyle(game.state.streak > 0 ? Color.orange : .secondary)
+                    .foregroundStyle(game.state.streak > 0 ? Theme.flame : Theme.quiet)
                 Spacer()
-                Text("Best \(best)").foregroundStyle(.secondary)
+                Text("Best \(best)").foregroundStyle(Theme.quiet)
             }
             .font(.headline).monospacedDigit()
             .padding(.horizontal, 5)
@@ -209,7 +218,7 @@ private struct Badges: View {
     private func explanation(_ name: String, _ detail: String) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(name).font(.headline)
-            Text(detail).foregroundStyle(.secondary).font(.subheadline)
+            Text(detail).foregroundStyle(Theme.quiet).font(.subheadline)
         }
     }
 }
@@ -219,7 +228,7 @@ private extension View {
         let shape = RoundedRectangle(cornerRadius: 17, style: .continuous)
         return frame(maxWidth: .infinity)
             .padding(.vertical, 10)
-            .background(selected ? Color(uiColor: .secondarySystemGroupedBackground) : .clear, in: shape)
+            .background(selected ? Theme.card : .clear, in: shape)
             .overlay { if selected { shape.strokeBorder(Color.accentColor, lineWidth: 1.5) } }
             .contentShape(Rectangle())
     }
@@ -227,7 +236,7 @@ private extension View {
     func badgeDetail() -> some View {
         frame(maxWidth: .infinity, alignment: .leading)
             .padding(15)
-            .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: 18))
             .accessibilityElement(children: .combine)
     }
 }
@@ -279,7 +288,7 @@ private struct PuzzleRows: View {
                     MiniBoard(game: game, id: entry.id)
                     VStack(alignment: .leading, spacing: 3) {
                         Text("Puzzle \(entry.number)").font(.headline)
-                        Text(entry.result.capitalized).font(.footnote).foregroundStyle(.secondary)
+                        Text(entry.result.capitalized).font(.footnote).foregroundStyle(Theme.quiet)
                     }
                     Spacer()
                     Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
@@ -294,30 +303,34 @@ private struct PuzzleRows: View {
 private struct AboutView: View {
     var body: some View {
         List {
-            Section("How to play") {
-                Text("Play from the bottom. Tap a piece and its destination, or drag it. Your opponent replies automatically.")
-                Text("Hint shows the piece, then the move. Show Solution plays out the line. Analyze lets you try other moves with Stockfish.")
-                Text("Solve on your first try to grow your streak. Hints, analysis and mistakes count as assistance. Skipping, revealing or finishing with help ends your streak. Practice leaves your score unchanged.")
-            }
-            Section("Analysis") {
-                Text("Positive scores favor White. Negative scores favor Black. M means a forced mate. Tap Best line to play through Stockfish’s suggestion.")
-                Text("Stockfish 19 Lite runs offline on this iPhone. Move grades are estimates. Each search stops at depth 15 or 110,000 nodes.")
-            }
-            Section("Credits") {
-                Text("Puzzles from the Lichess open database. Chess rules by chess.js. Engine by the Stockfish and Stockfish.js contributors.")
-                Text("[Chess pieces by Cburnett](https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)")
-                Link("Stockfish.js source and build instructions", destination: URL(string: "https://github.com/nmrugg/stockfish.js/tree/6ab3d63f7fe06d609b113f1caff2eac039542843")!)
-                NavigationLink("Credits & licenses") {
-                    ScrollView {
-                        if let file = Bundle.main.url(forResource: "licenses", withExtension: "txt"),
-                           let text = try? String(contentsOf: file, encoding: .utf8) {
-                            Text(verbatim: text).font(.footnote).textSelection(.enabled).padding()
+            Group {
+                Section("How to play") {
+                    Text("Play from the bottom. Tap a piece and its destination, or drag it. Your opponent replies automatically.")
+                    Text("Hint shows the piece, then the move. Show Solution plays out the line. Analyze lets you try other moves with Stockfish.")
+                    Text("Solve on your first try to grow your streak. Hints, analysis and mistakes count as assistance. Skipping, revealing or finishing with help ends your streak. Practice leaves your score unchanged.")
+                }
+                Section("Analysis") {
+                    Text("Positive scores favor White. Negative scores favor Black. M means a forced mate. Tap Best line to play through Stockfish’s suggestion.")
+                    Text("Stockfish 19 Lite runs offline on this iPhone. Move grades are estimates. Each search stops at depth 15 or 110,000 nodes.")
+                }
+                Section("Credits") {
+                    Text("Puzzles from the Lichess open database. Chess rules by chess.js. Engine by the Stockfish and Stockfish.js contributors.")
+                    Text("[Chess pieces by Cburnett](https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)")
+                    Link("Stockfish.js source and build instructions", destination: URL(string: "https://github.com/nmrugg/stockfish.js/tree/6ab3d63f7fe06d609b113f1caff2eac039542843")!)
+                    NavigationLink("Credits & licenses") {
+                        ScrollView {
+                            if let file = Bundle.main.url(forResource: "licenses", withExtension: "txt"),
+                               let text = try? String(contentsOf: file, encoding: .utf8) {
+                                Text(verbatim: text).font(.footnote).textSelection(.enabled).padding()
+                            }
                         }
+                        .navigationTitle("Credits & licenses")
                     }
-                    .navigationTitle("Credits & licenses")
                 }
             }
+            .listRowBackground(Theme.card)
         }
+        .onField()
         .navigationTitle("Rook")
     }
 }

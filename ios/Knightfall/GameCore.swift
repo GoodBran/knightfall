@@ -60,9 +60,9 @@ struct Position: Decodable {
 // Only animate adjacent positions on the same line. A reset or a jump to
 // another variation must never send several unrelated pieces across the board.
 struct BoardMove {
-    // Set down with a short tail, so a move starts gently and arrives with some weight.
-    static let glide = UnitCurve.bezier(startControlPoint: UnitPoint(x: 0.42, y: 0.04),
-                                        endControlPoint: UnitPoint(x: 0.36, y: 1))
+    // Leave at once and arrive with some weight. A slow start reads as lag.
+    static let glide = UnitCurve.bezier(startControlPoint: UnitPoint(x: 0.3, y: 0.24),
+                                        endControlPoint: UnitPoint(x: 0.5, y: 1))
     let movingID: String
     let from: String
     let dropped: Bool
@@ -101,7 +101,7 @@ struct BoardMove {
         let delta = zip(move.from.utf8, move.to.utf8).map { Double($1) - Double($0) }
         guard delta.count == 2 else { return nil }
         step = forward ? CGVector(dx: delta[0], dy: delta[1]) : CGVector(dx: -delta[0], dy: -delta[1])
-        duration = dropped ? 0.13 : min(0.38, 0.21 + 0.028 * hypot(delta[0], delta[1]))
+        duration = dropped ? 0.08 : min(0.24, 0.14 + 0.016 * hypot(delta[0], delta[1]))
     }
 }
 

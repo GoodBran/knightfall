@@ -29,6 +29,16 @@ struct Impact {
     var badge: StreakBadge?
     var clean = false
     var unlocked = false
+    var heat = StreakHeat.cold
+    // Set only when Stockfish has already graded the move as it lands.
+    var grade: String?
+}
+
+// A grade the player has earned in this puzzle. It leaves the board for the tray.
+struct Token: Identifiable, Equatable {
+    let id: Int
+    let square: String
+    let grade: String
 }
 
 // A short physical response from one piece. Each new act has a new id.
@@ -58,6 +68,9 @@ final class Game {
     private(set) var impact: Impact?
     private(set) var acts: [String: Act] = [:]
     private var actID = 0
+    private(set) var tray: [Token] = []
+    private(set) var flying: Token?
+    private var flight: Task<Void, Never>?
     private(set) var unlockedBadge: StreakBadge?
     private var streakBeforeLanding: Int?
     private(set) var line: Variation?
@@ -88,6 +101,8 @@ final class Game {
 
     var round: Round { state.round }
     var displayedStreak: Int { streakBeforeLanding ?? state.streak }
+    // Analysis and practice don't touch the streak, so the wall stays cold there.
+    var heat: StreakHeat { line == nil && !round.review ? StreakHeat(streak: displayedStreak) : .cold }
     var complete: Bool { round.done != nil && !busy }
     var busy: Bool { phase != .ready || travel != nil }
     // The position updates as a reply sets off, so the next move can start before it lands.
@@ -115,6 +130,12 @@ final class Game {
         guard complete, round.done != "revealed" else { return nil }
         if position.terminal == "Checkmate" { return "Best" }
         return verdict?.grade
+    }
+
+    // Every grade earned so far. The last one stays on the board as well.
+    var tokens: [Token] {
+        guard let playGrade, let last = position.last else { return tray }
+        return tray + [Token(id: -1, square: last.to, grade: playGrade)]
     }
 
     var boardGrade: String? {
@@ -167,6 +188,7 @@ final class Game {
 
     func next() {
         run {
+            feedback.select(prefs)
             try core.call("advance")
             try commit()
             startRound()
@@ -200,6 +222,9 @@ final class Game {
         verdicts = [:]
         impact = nil
         acts = [:]
+        flight?.cancel()
+        flying = nil
+        tray = []
         replyBadgeDeadline = nil
         boardID += 1
         phase = .ready
@@ -207,21 +232,17 @@ final class Game {
             if round.played.isEmpty && !round.missed && round.hint == 0 && !UIAccessibility.isReduceMotionEnabled {
                 phase = .opening
                 position = try core.board([], at: -1)
-                after(300) { game in
+                after(170) { game in
                     game.phase = .ready
                     game.present(try game.core.board([]))
                 }
             } else {
                 position = try core.board(round.played)
-                if round.replying {
-                    scheduleReply()
-                    evaluate(round.played)
-                }
+                if round.replying { scheduleReply() }
                 if complete && round.done != "revealed" && playGrade == nil { evaluate(round.played) }
             }
-            // Cache the initial position while the player is thinking. The first
-            // grade then only needs the search after their move.
-            if round.played.isEmpty { evaluate([]) }
+            // Grade the line while the player is thinking, so each badge is ready when the piece lands.
+            if round.done == nil { evaluate(round.played) }
         }
     }
 
@@ -258,7 +279,9 @@ final class Game {
             game.arrive = nil
             game.travel = nil
             if sound {
-                game.feedback.move(next.last, game.prefs, missed: missed, step: step, reward: reward)
+                // The new streak decides how much fire goes with the win.
+                if reward != nil { game.streakBeforeLanding = nil }
+                game.feedback.move(next.last, game.prefs, missed: missed, step: step, reward: reward, heat: game.heat)
             }
             if reward != nil {
                 game.streakBeforeLanding = nil
@@ -284,7 +307,9 @@ final class Game {
         impact = Impact(id: actID, square: last.to,
                         kind: missed ? .wrong : won ? .win : correct ? .correct : .quiet,
                         badge: clean ? StreakBadge.earned(at: state.streak) : nil,
-                        clean: clean, unlocked: unlockedBadge != nil)
+                        clean: clean, unlocked: unlockedBadge != nil, heat: heat,
+                        grade: (correct || won) && line == nil ? boardGrade : nil)
+        if impact?.grade != nil { feedback.stamp(prefs) }
         for piece in position.pieces {
             if piece.square == last.to {
                 acts[piece.id] = Act(id: actID, kind: missed ? .shake : .settle)
@@ -320,7 +345,7 @@ final class Game {
             replyBadgeDeadline = nil
             if !correct {
                 phase = .wrong
-                after(800) { game in
+                after(560) { game in
                     game.present(try game.core.board(game.round.played), sound: false)
                     game.phase = .ready
                 }
@@ -335,12 +360,31 @@ final class Game {
         phase = .replying
         lateGrade = false
         // Avoid flashing a late grade just before the reply removes it.
-        replyBadgeDeadline = .now + .milliseconds(400)
-        after(640) { game in
+        replyBadgeDeadline = .now + .milliseconds(330)
+        after(500) { game in
+            game.collect()
             try game.core.call("reply")
             try game.commit()
             game.present(try game.core.board(game.round.played))
             game.phase = .ready
+        }
+    }
+
+    // The badge makes way for the reply and drops into the tray.
+    private func collect() {
+        guard let grade = verdict?.grade, let square = position.last?.to else { return }
+        actID += 1
+        let token = Token(id: actID, square: square, grade: grade)
+        tray.append(token)
+        // A grade that missed its moment goes straight to the tray.
+        guard !UIAccessibility.isReduceMotionEnabled, !lateGrade else { return }
+        flying = token
+        flight?.cancel()
+        flight = Task { [weak self] in
+            do { try await Task.sleep(for: .seconds(BadgeFlight.length)) } catch { return }
+            guard let self, !Task.isCancelled else { return }
+            flying = nil
+            feedback.collect(prefs, count: tray.count)
         }
     }
 
@@ -359,12 +403,13 @@ final class Game {
                 reveal(from: at)
             } else {
                 position = try core.board(round.played)
+                evaluate(round.played)
             }
         }
     }
 
     private func reveal(from at: Int) {
-        after(at == 0 ? 300 : 800) { game in
+        after(at == 0 ? 220 : 620) { game in
             let moves = game.round.played
             game.present(try game.core.board(moves, at: at + 1))
             if at + 1 < moves.count { game.reveal(from: at + 1) }
@@ -400,7 +445,9 @@ final class Game {
         stopAnalysis()
         run {
             position = try core.board(round.played)
-            if complete && round.done != "revealed" && playGrade == nil { evaluate(round.played) }
+            if round.done == nil || (complete && round.done != "revealed" && playGrade == nil) {
+                evaluate(round.played)
+            }
         }
     }
 
@@ -463,9 +510,10 @@ final class Game {
                 }
                 guard waiting, let move = result.bestMove, position.legal.contains(move) else {
                     waiting = false
+                    if line == nil { await gradeAhead(start: start) }
                     return
                 }
-                try await Task.sleep(for: .milliseconds(390))
+                try await Task.sleep(for: .milliseconds(260))
                 guard !Task.isCancelled, waiting, prefs.autoReply else { return }
                 var next = Variation(moves + [move])
                 next.playerVerdict = verdicts[key]
@@ -476,6 +524,20 @@ final class Game {
                 self?.engineFailed = true
                 self?.waiting = false
             }
+        }
+    }
+
+    // Search the rest of the puzzle line. The engine keeps these results, and nothing
+    // appears until the player finds the move.
+    private func gradeAhead(start: String) async {
+        guard round.done == nil else { return }
+        let solution = state.solution
+        for count in round.played.count..<max(round.played.count, solution.count) {
+            let moves = Array(solution.prefix(count + 1))
+            let key = moves.joined(separator: " ")
+            guard verdicts[key] == nil else { continue }
+            guard let result = try? await engine.evaluate(start: start, moves: moves), !Task.isCancelled else { return }
+            verdicts[key] = result.verdict
         }
     }
 }

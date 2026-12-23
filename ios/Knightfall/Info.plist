@@ -4,5 +4,12 @@
 <dict>
     <key>ITSAppUsesNonExemptEncryption</key>
     <false/>
+    <key>UILaunchScreen</key>
+    <dict>
+        <key>UIColorName</key>
+        <string>Field</string>
+        <key>UIImageName</key>
+        <string>RookMark</string>
+    </dict>
 </dict>
 </plist>

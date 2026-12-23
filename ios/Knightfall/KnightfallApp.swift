@@ -19,11 +19,18 @@ struct KnightfallApp: App {
                         Button("Retry") { load() }
                     }
                 } else {
-                    ProgressView()
+                    // Matches the launch screen, so the bird is already there when the board arrives.
+                    Image("RookMark")
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(Color("Field"))
+                        .ignoresSafeArea()
                         .accessibilityLabel("Loading Rook")
                         .task { load() }
                 }
             }
+            .fontDesign(.rounded)
+            .foregroundStyle(Theme.text)
+            .tint(Theme.accent)
         }
     }
 
@@ -39,7 +46,16 @@ struct KnightfallApp: App {
                     defaults.removePersistentDomain(forName: "KnightfallUITests")
                     try? FileManager.default.removeItem(at: file)
                 }
-                game = try Game(file: file, defaults: defaults)
+                let game = try Game(file: file, defaults: defaults)
+                // Start at any streak, for example with -streak 24.
+                let streak = UserDefaults.standard.integer(forKey: "streak")
+                if streak > 0, var saved = try JSONSerialization.jsonObject(with: game.core.export()) as? [String: Any],
+                   var session = saved["session"] as? [String: Any] {
+                    for key in ["streak", "best", "clean", "solved", "attempts", "serial"] { session[key] = streak }
+                    saved["session"] = session
+                    try game.restore(JSONSerialization.data(withJSONObject: saved))
+                }
+                self.game = game
                 return
             }
             #endif
@@ -75,24 +91,39 @@ struct GameScreen: View {
                         }
                     }
                     .frame(height: top)
-                    Board(game: game).id(game.boardID)
-                        .frame(width: side, height: side)
-                        .overlay {
-                            if let badge = game.unlockedBadge, game.line == nil {
-                                BadgeUnlock(badge: badge)
-                                    .clipShape(RoundedRectangle(cornerRadius: side * 0.034, style: .continuous))
-                            }
+                    ZStack {
+                        // Beside the board, not behind it as a background. A new board id would reset the fire.
+                        HeatWall(heat: game.heat, streak: game.displayedStreak, side: side,
+                                 paused: scene != .active || game.panel != nil)
+                        Board(game: game).id(game.boardID)
+                    }
+                    .frame(width: side, height: side)
+                    .modifier(BoardThump(impact: game.impact))
+                    .overlay {
+                        if let badge = game.unlockedBadge, game.line == nil {
+                            BadgeUnlock(badge: badge)
+                                .clipShape(RoundedRectangle(cornerRadius: side * 0.034, style: .continuous))
                         }
-                        .zIndex(1)
+                    }
+                    .zIndex(1)
                     ViewThatFits(in: .vertical) {
                         footer
                         ScrollView { footer }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
+                .overlayPreferenceValue(FlightEnds.self) { ends in
+                    GeometryReader { space in
+                        if let token = game.flying, let from = ends.from, let to = ends.to {
+                            BadgeFlight(grade: token.grade, from: space[from], to: space[to]).id(token.id)
+                        }
+                    }
+                }
                 .padding(.horizontal, 18)
                 .frame(maxWidth: .infinity)
             }
+            .background { EffectWarmup() }
+            .background(Theme.field.ignoresSafeArea())
             .navigationTitle(game.line == nil ? "" : "Analysis")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -124,7 +155,7 @@ struct GameScreen: View {
         .onChange(of: scene) { if scene != .active { game.feedback.stop() } }
         .task(id: canAdvance ? game.boardID : nil) {
             guard canAdvance else { return }
-            do { try await Task.sleep(for: .milliseconds(game.unlockedBadge == nil ? 2100 : 3200)) } catch { return }
+            do { try await Task.sleep(for: .milliseconds(game.unlockedBadge == nil ? 1500 : 2500)) } catch { return }
             if canAdvance && !Task.isCancelled { game.next() }
         }
     }
@@ -146,6 +177,28 @@ struct GameScreen: View {
             Button("Reset Position", systemImage: "arrow.counterclockwise") { game.loadLine(solution: false) }
         } label: {
             Label("Analysis options", systemImage: "ellipsis")
+        }
+    }
+}
+
+// The whole board gives a little under a good move.
+private struct BoardThump: ViewModifier {
+    let impact: Impact?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var strong: Int {
+        guard !reduceMotion, let impact, impact.kind == .correct || impact.kind == .win else { return 0 }
+        return impact.id
+    }
+
+    func body(content: Content) -> some View {
+        let depth: CGFloat = (impact?.kind == .win ? 0.022 : 0.01) + 0.005 * CGFloat(impact?.heat.rawValue ?? 0)
+        content.keyframeAnimator(initialValue: CGFloat(1), trigger: strong) { board, scale in
+            board.scaleEffect(scale)
+        } keyframes: { _ in
+            // A new puzzle clears the impact and must not replay it.
+            CubicKeyframe(strong == 0 ? 1 : 1 - depth, duration: 0.05)
+            SpringKeyframe(1, duration: 0.32, spring: .init(duration: 0.22, bounce: 0.5))
         }
     }
 }
