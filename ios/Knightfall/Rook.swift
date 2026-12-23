@@ -5,18 +5,28 @@ private struct BirdShape: Shape {
     func path(in rect: CGRect) -> Path {
         let points: (CGFloat, CGFloat) -> CGPoint = { CGPoint(x: $0, y: $1) }
         var path = Path()
-        path.move(to: points(66, 50))
-        for (x, y) in [(90, 50), (90, 74), (112, 74), (112, 50), (138, 50), (138, 74), (160, 74), (160, 50),
-                       (184, 50), (184, 96), (177, 104)] as [(CGFloat, CGFloat)] {
-            path.addLine(to: points(x, y))
+        // The crown follows the curve of the head, and its back edge lines up with the neck.
+        path.move(to: points(66, 46))
+        for x in [88, 131] as [CGFloat] {
+            path.addLine(to: points(x, 46))
+            path.addLine(to: points(x, 61))
+            path.addQuadCurve(to: points(x + 7, 68), control: points(x, 68))
+            path.addLine(to: points(x + 14, 68))
+            path.addQuadCurve(to: points(x + 21, 61), control: points(x + 21, 68))
+            path.addLine(to: points(x + 21, 46))
         }
-        path.addCurve(to: points(230, 139), control1: points(202, 108), control2: points(220, 120))
-        path.addCurve(to: points(177, 155), control1: points(212, 140), control2: points(194, 145))
-        path.addCurve(to: points(202, 262), control1: points(178, 191), control2: points(196, 214))
-        path.addLine(to: points(30, 262))
-        path.addCurve(to: points(74, 132), control1: points(30, 210), control2: points(74, 184))
-        path.addLine(to: points(74, 106))
-        path.addLine(to: points(66, 96))
+        path.addLine(to: points(174, 46))
+        path.addLine(to: points(174, 91))
+        path.addQuadCurve(to: points(66, 91), control: points(120, 77))
+        path.closeSubpath()
+        path.move(to: points(66, 106))
+        path.addQuadCurve(to: points(174, 106), control: points(120, 92))
+        path.addCurve(to: points(232, 146), control1: points(200, 112.7), control2: points(222, 124))
+        path.addCurve(to: points(182, 155), control1: points(212, 144), control2: points(194, 147))
+        path.addQuadCurve(to: points(175, 171), control: points(174, 161))
+        path.addCurve(to: points(206, 262), control1: points(178, 196), control2: points(202, 214))
+        path.addLine(to: points(26, 262))
+        path.addCurve(to: points(66, 126), control1: points(28, 204), control2: points(66, 176))
         path.closeSubpath()
         let rounded = path.union(path.strokedPath(StrokeStyle(lineWidth: 8, lineJoin: .round)))
         return rounded.applying(CGAffineTransform(translationX: rect.minX, y: rect.minY)
@@ -66,7 +76,7 @@ struct RookBird: View {
 
     var body: some View {
         let unit = size / 256
-        let eye = (mood == .calm ? 21 : 27) * unit
+        let eye = (mood == .calm ? 23 : 27) * unit
         let hop: CGFloat = mood == .happy ? 1 : 0
         let shake: Double = mood == .sorry ? 1 : 0
         ZStack {
@@ -83,7 +93,7 @@ struct RookBird: View {
                 }
                 .frame(width: eye, height: mood == .happy ? eye * 0.6 : eye)
                 .scaleEffect(y: blinking && mood == .calm ? 0.1 : 1)
-                .position(x: 147 * unit, y: 116 * unit)
+                .position(x: 148 * unit, y: 133 * unit)
             }
             .frame(width: size, height: size)
             .keyframeAnimator(initialValue: Pose(), trigger: reduceMotion ? 0 : beat) { content, pose in
