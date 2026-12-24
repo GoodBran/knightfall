@@ -46,6 +46,12 @@ struct BoardLayout {
         let index = squares.firstIndex(of: square) ?? 0
         return CGPoint(x: (CGFloat(index % 8) + 0.5) * tile, y: (CGFloat(index / 8) + 0.5) * tile)
     }
+
+    // How many rows from the mating piece "Checkmate" appears. It stays on the board and off the king's row.
+    func mateCalloutOffset(piece: String, king: String) -> Int {
+        let row = (squares.firstIndex(of: piece) ?? 0) / 8, kingRow = (squares.firstIndex(of: king) ?? 0) / 8
+        return [-1, 1, -2, 2].first { (0..<8).contains(row + $0) && row + $0 != kingRow } ?? -1
+    }
 }
 
 struct Board: View {
@@ -60,6 +66,8 @@ struct Board: View {
     private var palette: BoardPalette {
         BoardPalette(night: scheme == .dark)
     }
+
+    private var mated: Bool { game.position.terminal == "Checkmate" && game.travel == nil }
 
     private func movable(_ square: String) -> Bool {
         game.position.legal.contains { $0.hasPrefix(square) }
@@ -106,6 +114,7 @@ struct Board: View {
             let targets = destinations(from: focus)
             let pieces = Dictionary(uniqueKeysWithValues: game.position.pieces.map { ($0.square, $0) })
             let shape = RoundedRectangle(cornerRadius: size * 0.034, style: .continuous)
+            let matedKing = mated ? game.position.pieces.first { $0.checked }?.square : nil
             ZStack(alignment: .topLeading) {
                 // Clip only the squares. Pieces, rings and sparks may cross the edge.
                 ZStack(alignment: .topLeading) {
@@ -166,12 +175,26 @@ struct Board: View {
                 }
                 if !reduceMotion, let impact = game.impact, let grade = impact.grade, game.line == nil, !impact.unlocked {
                     let p = layout.center(impact.square)
-                    let room = layout.tile * 1.1
-                    Expiring(after: GradeCallout.length) { GradeCallout(grade: grade, tile: layout.tile) }
-                        .position(x: min(size - room, max(room, p.x)), y: p.y - layout.tile * 0.92)
+                    let rows = matedKing.map { layout.mateCalloutOffset(piece: impact.square, king: $0) }
+                    let room = layout.tile * (rows == nil ? 1.1 : 1.5)
+                    Expiring(after: GradeCallout.length) {
+                        GradeCallout(text: rows == nil ? grade : "Checkmate", tile: layout.tile,
+                                     scale: rows == nil ? 0.36 : 0.44, below: (rows ?? -1) > 0)
+                    }
+                        .position(x: min(size - room, max(room, p.x)), y: p.y + layout.tile * (rows.map { CGFloat($0) } ?? -0.92))
                         .allowsHitTesting(false)
                         .id(impact.id)
                         .zIndex(6)
+                }
+                if let matedKing {
+                    // Stamps down once the king has fallen.
+                    GradeStamp(grade: "Checkmate", size: markSize, delay: 0.3)
+                        .shadow(color: .black.opacity(0.3), radius: 2, y: 1.5)
+                        .accessibilityIdentifier("mateBadge")
+                        .position(corner(of: matedKing, layout: layout))
+                        .allowsHitTesting(false)
+                        .transition(.identity)
+                        .zIndex(5)
                 }
                 if let to = game.position.last?.to {
                     ZStack {
@@ -229,7 +252,6 @@ struct Board: View {
             $0.dropped ? Animation.easeOut(duration: $0.duration) : .timingCurve(BoardMove.glide, duration: $0.duration)
         }
         let releasing = !reduceMotion && dragging == nil ? Animation.easeOut(duration: 0.1) : nil
-        let mated = game.position.terminal == "Checkmate" && travel == nil
         return ZStack(alignment: .topLeading) {
             ForEach(game.position.pieces) { piece in
                 let held = dragging == piece.square
@@ -290,7 +312,13 @@ struct Board: View {
             Rectangle().fill(BoardPalette.tone(pair, dark: dark)).padding(-0.25)
                 .animation(quick, value: "\(selected)\(hint)\(wrong)\(move?.uci ?? "")")
             ZStack {
-                if checked {
+                if checked && mated {
+                    // Solid, so mate never looks like a plain check.
+                    Rectangle().fill(RadialGradient(colors: [Color(hex: 0xee5f50), Color(hex: 0xd63a32)],
+                                                    center: .center, startRadius: 0, endRadius: tile * 0.7))
+                        .padding(-0.25)
+                        .transition(.opacity)
+                } else if checked {
                     RadialGradient(colors: [Color(hex: 0xff3b30).opacity(0.95), Color(hex: 0xff3b30).opacity(0)],
                                    center: .center, startRadius: tile * 0.1, endRadius: tile * 0.72)
                         .transition(.opacity)
@@ -402,6 +430,7 @@ private struct PieceView: View, Animatable {
             .resizable()
             .frame(width: tile, height: tile)
             .rotationEffect(.degrees(fallen ? -90 : 0))
+            .scaleEffect(fallen ? 1.08 : 1)
             .offset(y: fallen ? tile * 0.1 : 0)
             .animation(reduceMotion ? nil : .spring(duration: 0.42, bounce: 0.46).delay(0.06), value: fallen)
             .shadow(color: .black.opacity(held ? 0.3 : 0.16 + 0.1 * height),

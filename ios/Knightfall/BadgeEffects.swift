@@ -4,6 +4,7 @@ import SwiftUI
 struct GradeStamp: View {
     let grade: String
     let size: CGFloat
+    var delay = 0.0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var down = false
 
@@ -37,15 +38,21 @@ struct GradeStamp: View {
                     }
                 } keyframes: { _ in
                     KeyframeTrack(\.scale) {
+                        LinearKeyframe(2.7, duration: max(0.001, delay))
                         CubicKeyframe(0.82, duration: Self.contact)
                         SpringKeyframe(1, duration: 0.34, spring: .init(duration: 0.24, bounce: 0.55))
                     }
-                    KeyframeTrack(\.opacity) { LinearKeyframe(1, duration: 0.05) }
+                    KeyframeTrack(\.opacity) {
+                        LinearKeyframe(0, duration: max(0.001, delay))
+                        LinearKeyframe(1, duration: 0.05)
+                    }
                     KeyframeTrack(\.turn) {
+                        LinearKeyframe(-28, duration: max(0.001, delay))
                         CubicKeyframe(7, duration: Self.contact)
                         SpringKeyframe(0, duration: 0.34, spring: .init(duration: 0.26, bounce: 0.5))
                     }
                     KeyframeTrack(\.ring) {
+                        LinearKeyframe(0, duration: max(0.001, delay))
                         LinearKeyframe(0.001, duration: Self.contact)
                         CubicKeyframe(1, duration: 0.34)
                     }
@@ -55,10 +62,13 @@ struct GradeStamp: View {
     }
 }
 
-// Says the grade out loud, above the piece. It outlives the badge, so a quick reply can't cut it short.
+// Says the grade or checkmate out loud, beside the piece. It outlives the badge, so a quick reply can't cut it short.
 struct GradeCallout: View {
-    let grade: String
+    let text: String
     let tile: CGFloat
+    var scale: CGFloat = 0.36
+    // Drifts away from the piece, so down when it sits below.
+    var below = false
     @State private var up = false
 
     static let length = 0.95
@@ -70,8 +80,8 @@ struct GradeCallout: View {
     }
 
     var body: some View {
-        Text(grade)
-            .font(.system(size: tile * 0.36, weight: .heavy, design: .rounded))
+        Text(text)
+            .font(.system(size: tile * scale, weight: .heavy, design: .rounded))
             .foregroundStyle(Theme.gold)
             .padding(.horizontal, tile * 0.22).padding(.vertical, tile * 0.08)
             .background(Theme.navy, in: Capsule())
@@ -79,7 +89,7 @@ struct GradeCallout: View {
             .fixedSize()
             .shadow(color: .black.opacity(0.25), radius: 4, y: 2)
             .keyframeAnimator(initialValue: Frame(), trigger: up) { content, frame in
-                content.scaleEffect(frame.scale).opacity(frame.opacity).offset(y: frame.y * tile)
+                content.scaleEffect(frame.scale).opacity(frame.opacity).offset(y: frame.y * tile * (below ? -1 : 1))
             } keyframes: { _ in
                 KeyframeTrack(\.y) {
                     SpringKeyframe(0, duration: 0.3, spring: .init(duration: 0.26, bounce: 0.4))

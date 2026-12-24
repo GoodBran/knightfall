@@ -244,7 +244,7 @@ struct EffectWarmup: View {
                     WinWave(origin: "e4", whiteBelow: true, color: Theme.gold)
                     Sparks(center: CGPoint(x: 100, y: 100), tile: 40, color: Theme.flame, count: 8)
                     GradeStamp(grade: "Best", size: 24)
-                    GradeCallout(grade: "Best", tile: 40)
+                    GradeCallout(text: "Best", tile: 40)
                 }
                 .frame(width: 200, height: 200)
             }

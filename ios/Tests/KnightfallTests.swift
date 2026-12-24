@@ -305,6 +305,20 @@ final class KnightfallTests: XCTestCase {
         XCTAssertTrue(game.acts.isEmpty)
     }
 
+    func testCheckmateCalloutNeverCoversTheKing() {
+        for whiteBelow in [true, false] {
+            let layout = BoardLayout(320, whiteBelow: whiteBelow)
+            for piece in layout.squares {
+                for king in layout.squares where king != piece {
+                    let y = layout.center(piece).y + layout.tile * CGFloat(layout.mateCalloutOffset(piece: piece, king: king))
+                    XCTAssertTrue((0..<320).contains(y))
+                    XCTAssertGreaterThanOrEqual(abs(y - layout.center(king).y), layout.tile - 0.01)
+                    XCTAssertGreaterThanOrEqual(abs(y - layout.center(piece).y), layout.tile - 0.01)
+                }
+            }
+        }
+    }
+
     func testBadgesLandWithThePieceAndCollect() async throws {
         let file = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         let suite = UUID().uuidString

@@ -30,6 +30,8 @@ struct GradeMark: View {
         case "Mistake": ("questionmark", nil, 0xdb681f)
         case "Miss": ("scope", nil, 0xc63e69)
         case "Blunder": ("questionmark", "questionmark", 0xcf3337)
+        // Not a grade. It marks the mated king with the # from the notation.
+        case "Checkmate": ("number", nil, 0xd8362f)
         default: ("xmark", nil, 0xce3940)
         }
     }

@@ -41,6 +41,7 @@ final class KnightfallUITests: XCTestCase {
         square("d3").press(forDuration: 0.16, thenDragTo: square("h7"))
         XCTAssertTrue(app.buttons["Next Puzzle"].waitForExistence(timeout: 5))
         capture("Solved")
+        XCTAssertTrue(app.descendants(matching: .any)["mateBadge"].exists)
         app.buttons["Next Puzzle"].tap()
         expect("Puzzle 2")
         expect("Black to move")
