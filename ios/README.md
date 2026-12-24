@@ -17,7 +17,7 @@ Xcode runs [bundle.sh](bundle.sh) during the build. The web app and development 
 - **Analyze** opens the current line with Stockfish. Tap a move to inspect it, the grade to learn what it means, or the best line to explore a continuation. The analysis menu controls automatic replies and the best move arrow.
 - The colors come from the app icon. Light mode is navy on gold and dark mode is gold on navy. The board sits in a plain rounded frame. Gold marks the last move and sky blue the selected piece. The classic pieces stay the same in both modes. To show file and rank labels, turn on **Settings → Board Coordinates**.
 - The rook beside the status line blinks while you think, jumps when you find the move and shakes its head at a miss.
-- Checkmate lays the king down on a solid red square with a # badge. The **Checkmate** callout stays clear of the king.
+- At checkmate the king shakes and stays standing on a solid red square with a # badge. The **Checkmate** callout stays clear of the king.
 - The board's frame catches fire at a streak of 5 and burns higher at 10 and 25. Each step adds taller fire and more sparks, sound and haptic beats. The frame cools when the streak ends and stays cold in practice and analysis. Debug builds can start at any streak with the launch arguments `-uitest -fresh -streak 24`, which use separate save data.
 - Stockfish grades the puzzle line while you think, so the badge stamps down as your piece lands. When your opponent replies, the badge flies to the tray under the status line. The effects follow the system Reduce Motion setting.
 

@@ -297,6 +297,7 @@ final class KnightfallTests: XCTestCase {
         XCTAssertEqual(game.impact?.square, "h7")
         XCTAssertEqual(game.impact?.clean, false)
         XCTAssertEqual(game.acts["d3"]?.kind, .settle)
+        XCTAssertEqual(game.acts["g8"], Act(id: try XCTUnwrap(game.impact).id, kind: .shake))
         XCTAssertEqual(game.acts["a1"]?.kind, .hop)
         XCTAssertNotEqual(game.acts["a8"]?.kind, .hop)
         XCTAssertGreaterThan(try XCTUnwrap(game.acts["a1"]).delay, try XCTUnwrap(game.acts["g1"]).delay)

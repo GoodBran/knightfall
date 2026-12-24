@@ -313,7 +313,7 @@ final class Game {
         for piece in position.pieces {
             if piece.square == last.to {
                 acts[piece.id] = Act(id: actID, kind: missed ? .shake : .settle)
-            } else if piece.checked && position.terminal == nil {
+            } else if piece.checked {
                 acts[piece.id] = Act(id: actID, kind: .shake)
             } else if won && piece.image.prefix(1) != position.turn {
                 // The winning side hops as the wave reaches each square.

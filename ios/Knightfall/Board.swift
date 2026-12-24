@@ -187,11 +187,12 @@ struct Board: View {
                         .zIndex(6)
                 }
                 if let matedKing {
-                    // Stamps down once the king has fallen.
-                    GradeStamp(grade: "Checkmate", size: markSize, delay: 0.3)
+                    // Stamps down as the king stops shaking. Small and far out, so the king stays clear.
+                    let mateSize = layout.tile * 0.42
+                    GradeStamp(grade: "Checkmate", size: mateSize, delay: 0.3)
                         .shadow(color: .black.opacity(0.3), radius: 2, y: 1.5)
                         .accessibilityIdentifier("mateBadge")
-                        .position(corner(of: matedKing, layout: layout))
+                        .position(corner(of: matedKing, layout: layout, reach: 0.42, size: 0.42))
                         .allowsHitTesting(false)
                         .transition(.identity)
                         .zIndex(5)
@@ -240,10 +241,10 @@ struct Board: View {
     }
 
     // Badges sit on the top right corner of a piece, just inside the wall.
-    private func corner(of square: String, layout: BoardLayout) -> CGPoint {
-        let center = layout.center(square), edge = layout.tile * 0.24
-        return CGPoint(x: min(layout.tile * 8 - edge, center.x + layout.tile * 0.36),
-                       y: max(edge, center.y - layout.tile * 0.36))
+    private func corner(of square: String, layout: BoardLayout, reach: CGFloat = 0.36, size: CGFloat = 0.48) -> CGPoint {
+        let center = layout.center(square), edge = layout.tile * size / 2
+        return CGPoint(x: min(layout.tile * 8 - edge, center.x + layout.tile * reach),
+                       y: max(edge, center.y - layout.tile * reach))
     }
 
     private func piecesLayer(_ layout: BoardLayout, dragging: String?) -> some View {
@@ -264,7 +265,6 @@ struct Board: View {
                           origin: moving && travel?.dropped == false ? travel.map { layout.center($0.from) } : nil,
                           held: held,
                           raised: selected == piece.square,
-                          fallen: mated && piece.checked,
                           shown: shown || reduceMotion,
                           entrance: center.y / layout.tile * 0.011,
                           act: game.acts[piece.id] ?? Act(),
@@ -396,7 +396,7 @@ private struct PieceView: View, Animatable {
     var center: CGPoint
     let target: CGPoint
     let origin: CGPoint?
-    let held, raised, fallen, shown: Bool
+    let held, raised, shown: Bool
     let entrance: Double
     let act: Act
     let reduceMotion: Bool
@@ -429,10 +429,6 @@ private struct PieceView: View, Animatable {
         Image(image)
             .resizable()
             .frame(width: tile, height: tile)
-            .rotationEffect(.degrees(fallen ? -90 : 0))
-            .scaleEffect(fallen ? 1.08 : 1)
-            .offset(y: fallen ? tile * 0.1 : 0)
-            .animation(reduceMotion ? nil : .spring(duration: 0.42, bounce: 0.46).delay(0.06), value: fallen)
             .shadow(color: .black.opacity(held ? 0.3 : 0.16 + 0.1 * height),
                     radius: held ? 7 : 0.8 + 4 * height, y: held ? 9 : 1 + 6 * height)
             .scaleEffect(held && !reduceMotion ? 1.36 : raised && !reduceMotion ? 1.08 : 1 + 0.13 * height)
